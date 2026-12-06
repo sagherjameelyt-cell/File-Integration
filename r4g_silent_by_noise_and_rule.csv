@@ -1,0 +1,6 @@
+pert,E0_official,E3_blank_indent,E4_no_whitespace,E1_exact
+P1_wording,0.8,0.62,0.62,8.39
+P2_no_boundary_ph,1.5,1.33,1.33,10.88
+P3_indent_drift,4.41,4.8,0.52,26.28
+P4_short_context,0.69,0.46,0.46,2.08
+P5_combo,3.63,3.98,1.06,22.19

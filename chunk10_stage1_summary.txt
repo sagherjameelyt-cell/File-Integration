@@ -1,0 +1,13 @@
+CHUNK 10 - STAGE 1: annotation package built
+======================================================================
+cases: 150  (A 60, B 60, C 30)
+candidates dropped (stored outcome not reproduced from scratch): 0; kept cases all reproduce
+strata below quota: none
+
+languages:
+{'javascript': 12, 'yaml': 11, 'c': 11, 'python': 10, 'c++': 10, 'java': 9, 'restructuredtext': 9, 'go': 9, 'typescript': 8, 'text': 8, 'ini': 7, 'markdown': 7, 'json': 7, 'rust': 6, 'shell': 6, 'html': 5, 'xml': 5, 'sql': 3, 'makefile': 3, 'systemverilog': 2, 'dockerfile': 2}
+
+WHAT TO DO NEXT:
+1) Send annotator_1.html + ANNOTATOR_INSTRUCTIONS.md to person 1, annotator_2.html + the same file to person 2 (download them from the Kaggle Output tab or from Hugging Face folder chunk10_human_study/package/).
+2) NEVER share answer_key_DO_NOT_SHARE.csv or cases_blinded.json with the annotators.
+3) When both send back annotator_1.csv and annotator_2.csv, upload them to Hugging Face folder chunk10_human_study/annotations/ and run this notebook again (STAGE 2).

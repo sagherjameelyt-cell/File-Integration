@@ -1,0 +1,402 @@
+8 cases where the scorer said CORRECT and the human consensus said WRONG
+
+=== C008 | group B | rust | a1=UNSURE () a2=CORRECT () | adjudicated=WRONG
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+// ... existing code ...
+
+impl<A, S> Inverse for LUFactorized<S>
+where
+    A: Scalar + Lapack,
+    S: Data<Elem = A> + RawDataClone,
+{
+    type Output = Array2<A>;
+
+    fn inv(&self) -> Result<Array2<A>> {
+        let f = LUFactorized {
+            a: if self.a.is_standard_layout() {
+                replicate(&self.a)
+            } else {
+                replicate(&self.a.t()).reversed_axes()
+            },
+            ipiv: self.ipiv.clone(),
+        };
+        f.inv_into()
+    }
+}
+
+// ... existing code ...
+--- DIFF ---
+@@ -321,13 +321,17 @@
+     S: Data<Elem = A> + RawDataClone,
+ {
+     type Output = Array2<A>;
+ 
+     fn inv(&self) -> Result<Array2<A>> {
+         let f = LUFactorized {
+-            a: replicate(&self.a),
++            a: if self.a.is_standard_layout() {
++                replicate(&self.a)
++            } else {
++                replicate(&self.a.t()).reversed_axes()
++            },
+             ipiv: self.ipiv.clone(),
+         };
+         f.inv_into()
+     }
+ }
+ 
+
+=== C021 | group A | rust | a1=WRONG () a2=WRONG () | adjudicated=-
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+// ...
+			"--show-fixes",
+			"input.py",
+		])
+	);
+
+	Ok(())
+}
+
+/// Rule codes in `--statistics` output link to the rule documentation, as they do in the concise
+/// and full output formats.
+#[test]
+fn statistics_hyperlinks() -> Result<()> {
+	let fixture = CliTest::with_settings(|_project_dir, mut settings| {
+		// Spell out the hyperlink escapes to keep the snapshot readable, filtering them before
+		// the fixture rewrites the backslash in their `ESC \` terminators. The colors are absent
+		// because test builds enable `colored`'s `no-color` feature; the last filter only keeps
+// rest of file unchanged
+--- DIFF ---
+@@ -4595,37 +4595,12 @@
+             "--show-fixes",
+             "input.py",
+         ])
+     );
+ 
+     Ok(())
+-}
+-
+-/// When `--output-file` names a regular file, `--color=always` includes ANSI styling in the
+-/// diagnostic. With no environment override, `--color=auto` writes it as plain text.
+-#[test_case::test_case("always", true)]
+-#[test_case::test_case("auto", false)]
+-fn color_in_output_file(color: &str, styled: bool) {
+-    let fixture = CliTest::with_file("input.py", "import os").unwrap();
+-    let output = fixture
+-        .check_command()
+-        .args([
+-            "--isolated",
+-            "--color",
+-            color,
+-            "--output-file",
+-            "out",
+-            "input.py",
+-        ])
+-        .output()
+-        .unwrap();
+-
+-    assert_eq!(output.status.code(), Some(1));
+-    let report = fixture.read_file("out").unwrap();
+-    let diagnostic = report.lines().find(|line| line.contains("F401")).unwrap();
+-    assert_eq!(diagnostic.contains("\x1b["), styled, "{diagnostic:?}");
+ }
+ 
+ /// Rule codes in `--statistics` output link to the rule documentation, as they do in the concise
+ /// and full output formats.
+ #[test]
+ fn statistics_hyperlinks() -> Result<()> {
+
+=== C036 | group A | json | a1=CORRECT () a2=UNSURE () | adjudicated=WRONG
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+// ... existing code ...
+    "WorkItemWidgetProgress",
+    "WorkItemWidgetRequester",
+    "WorkItemWidgetRequirementLegacy",
+// ... existing code ...
+--- DIFF ---
+@@ -487,12 +487,13 @@
+     "WorkItemWidgetLinkedResources",
+     "WorkItemWidgetMilestone",
+     "WorkItemWidgetNotes",
+     "WorkItemWidgetNotifications",
+     "WorkItemWidgetParticipants",
+     "WorkItemWidgetProgress",
++    "WorkItemWidgetRequester",
+     "WorkItemWidgetRequirementLegacy",
+     "WorkItemWidgetSeverity",
+     "WorkItemWidgetStartAndDueDate",
+     "WorkItemWidgetStatus",
+     "WorkItemWidgetTestReports",
+     "WorkItemWidgetTimeTracking",
+
+=== C083 | group B | shell | a1=WRONG () a2=WRONG () | adjudicated=-
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+# ... existing code ...
+
+# Translink Metro
+metro_old=$(shasum metro_glider.zip)
+wget -qN https://www.opendatani.gov.uk/dataset/6d9677cf-8d03-4851-985c-16f73f7dd5fb/resource/153a47c3-59b1-404f-8ec6-e5230cc4377d/download/metro-glider-29-june-2020.zip
+metro_new=$(shasum metro_glider.zip)
+if [[ "$metro_old" != "$metro_new" ]]; then
+    ../manage.py import_atco_cif metro_glider.zip
+fi
+
+# Ulsterbus
+# ... rest of code ...
+--- DIFF ---
+@@ -67,13 +67,13 @@
+ 
+ 
+ cd ..
+ 
+ # Translink Metro
+ metro_old=$(shasum metro_glider.zip)
+-wget -qN https://www.opendatani.gov.uk/dataset/6d9677cf-8d03-4851-985c-16f73f7dd5fb/resource/f2c58049-7ca9-4576-b3bd-1b3d8a8674e0/download/metro_glider.zip
++wget -qN https://www.opendatani.gov.uk/dataset/6d9677cf-8d03-4851-985c-16f73f7dd5fb/resource/153a47c3-59b1-404f-8ec6-e5230cc4377d/download/metro-glider-29-june-2020.zip
+ metro_new=$(shasum metro_glider.zip)
+ if [[ "$metro_old" != "$metro_new" ]]; then
+     ../manage.py import_atco_cif metro_glider.zip
+ fi
+ 
+ # Ulsterbus
+
+=== C105 | group B | java | a1=UNSURE () a2=CORRECT () | adjudicated=WRONG
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+// ... existing code ...
+        new Thread(() -> {
+            while (LibrarySignUp.getInstance().shouldRunScheduler()) {
+                Calendar date = Calendar.getInstance();
+                date.add(Calendar.DAY_OF_MONTH, 1);
+                date.set(Calendar.HOUR_OF_DAY, 18);
+                date.set(Calendar.MINUTE, 59);
+                date.set(Calendar.SECOND, 45);
+                date.set(Calendar.MILLISECOND, 0);
+                // ... rest of code ...
+--- DIFF ---
+@@ -70,15 +70,15 @@
+         submit.setText("Quit");
+         submit.setOnAction(ev -> LibrarySignUp.getInstance().exit(0));
+ 
+         new Thread(() -> {
+             while (LibrarySignUp.getInstance().shouldRunScheduler()) {
+                 Calendar date = Calendar.getInstance();
+-                //date.add(Calendar.DAY_OF_MONTH, 1);
+-                date.set(Calendar.HOUR_OF_DAY, 21);
+-                date.set(Calendar.MINUTE, 2);
++                date.add(Calendar.DAY_OF_MONTH, 1);
++                date.set(Calendar.HOUR_OF_DAY, 18);
++                date.set(Calendar.MINUTE, 59);
+                 date.set(Calendar.SECOND, 45);
+                 date.set(Calendar.MILLISECOND, 0);
+ 
+                 final long endTime = date.getTimeInMillis();
+                 while (System.currentTimeMillis() < endTime) {
+                     try {
+
+=== C108 | group B | text | a1=CORRECT () a2=WRONG () | adjudicated=WRONG
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+# ... existing code ...
+-e git+https://github.com/cpbotha/django-shell-ipynb.git@master#egg=ipynb
+-e git+https://github.com/WillianPaiva/django-mongoadmin.git@master#egg=mongoadmin-dev
+-e git+https://github.com/jschrewe/django-mongodbforms.git@master#egg=mongodbforms-dev
+# ... rest of code ...
+--- DIFF ---
+@@ -2,13 +2,13 @@
+ -e git+https://github.com/Karmak23/humanize.git@master#egg=humanize-dev
+ -e git+https://github.com/Karmak23/libgreader.git@master#egg=libgreader-dev
+ -e git+https://github.com/Karmak23/python-boilerpipe@master#egg=boilerpipe
+ -e git+https://github.com/Karmak23/django-jsonfield.git@master#egg=jsonfield-dev
+ -e git+https://github.com/Karmak23/python-readability-api.git@master#egg=readability-dev
+ -e git+https://github.com/cpbotha/django-shell-ipynb.git@master#egg=ipynb
+--e git+https://github.com/jschrewe/django-mongoadmin.git@master#egg=mongoadmin-dev
++-e git+https://github.com/WillianPaiva/django-mongoadmin.git@master#egg=mongoadmin-dev
+ -e git+https://github.com/jschrewe/django-mongodbforms.git@master#egg=mongodbforms-dev
+ -e git+https://github.com/gregmuellegger/django-reset.git@4f859d9319a7bfc41484f302e96e1f880aaa67db#egg=django_reset-dev
+ -e git+https://github.com/noirbizarre/django-ember.git@2845c3ef46711320b6941c22ce8204c302d6651f#egg=django_ember-dev
+ -e git+https://github.com/noirbizarre/django.js.git@5e73d284971356a127677d0d4088f68a14631080#egg=django.js-dev
+ amqp==1.0.12
+ anyjson==0.3.3
+
+=== C134 | group B | c | a1=CORRECT () a2=WRONG () | adjudicated=WRONG
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+/* ... license header remains the same ... */
+
+#include <mpd/song.h>
+#include "str_pool.h"
+
+#include <stdlib.h>
+
+struct mpd_song *mpd_song_new(void) {
+	struct mpd_song *ret = malloc(sizeof(*ret));
+
+	ret->file = NULL;
+	ret->artist = NULL;
+	ret->album = NULL;
+	ret->track = NULL;
+	ret->title = NULL;
+	ret->name = NULL;
+	ret->date = NULL;
+	/* added by Qball */
+	ret->genre = NULL;
+	ret->composer = NULL;
+	ret->performer = NULL;
+	ret->disc = NULL;
+	ret->comment = NULL;
+
+	ret->time = MPD_SONG_NO_TIME;
+	ret->pos = MPD_SONG_NO_NUM;
+	ret->id = MPD_SONG_NO_ID;
+
+	return ret;
+}
+
+void mpd_song_free(struct mpd_song *song) {
+	if (song->file)
+		str_pool_put(song->file);
+	if (song->artist)
+		str_pool_put(song->artist);
+	if (song->album)
+		str_pool_put(song->album);
+	if (song->title)
+		str_pool_put(song->title);
+	if (song->track)
+		str_pool_put(song->track);
+	if (song->name)
+		str_pool_put(song->name);
+	if (song->date)
+		str_pool_put(song->date);
+	if (song->genre)
+		str_pool_put(song->genre);
+	if (song->composer)
+		str_pool_put(song->composer);
+	if (song->performer)
+		str_pool_put(song->performer);
+	if (song->disc)
+		str_pool_put(song->disc);
+	if (song->comment)
+		str_pool_put(song->comment);
+	free(song);
+}
+
+/* ... mpd_song_dup remains the same ... */
+--- DIFF ---
+@@ -32,33 +32,37 @@
+ 
+ #include <mpd/song.h>
+ #include "str_pool.h"
+ 
+ #include <stdlib.h>
+ 
+-static void mpd_initSong(struct mpd_song *song) {
+-	song->file = NULL;
+-	song->artist = NULL;
+-	song->album = NULL;
+-	song->track = NULL;
+-	song->title = NULL;
+-	song->name = NULL;
+-	song->date = NULL;
++struct mpd_song *mpd_song_new(void) {
++	struct mpd_song *ret = malloc(sizeof(*ret));
++
++	ret->file = NULL;
++	ret->artist = NULL;
++	ret->album = NULL;
++	ret->track = NULL;
++	ret->title = NULL;
++	ret->name = NULL;
++	ret->date = NULL;
+ 	/* added by Qball */
+-	song->genre = NULL;
+-	song->composer = NULL;
+-	song->performer = NULL;
+-	song->disc = NULL;
+-	song->comment = NULL;
++	ret->genre = NULL;
++	ret->composer = NULL;
++	ret->performer = NULL;
++	ret->disc = NULL;
++	ret->comment = NULL;
+ 
+-	song->time = MPD_SONG_NO_TIME;
+-	song->pos = MPD_SONG_NO_NUM;
+-	song->id = MPD_SONG_NO_ID;
++	ret->time = MPD_SONG_NO_TIME;
++	ret->pos = MPD_SONG_NO_NUM;
++	ret->id = MPD_SONG_NO_ID;
++
++	return ret;
+ }
+ 
+-static void mpd_finishSong(struct mpd_song *song) {
++void mpd_song_free(struct mpd_song *song) {
+ 	if (song->file)
+ 		str_pool_put(song->file);
+ 	if (song->artist)
+ 		str_pool_put(song->artist);
+ 	if (song->album)
+ 		str_pool_put(song->album);
+@@ -77,24 +81,12 @@
+ 	if (song->performer)
+ 		str_pool_put(song->performer);
+ 	if (song->disc)
+ 		str_pool_put(song->disc);
+ 	if (song->comment)
+ 		str_pool_put(song->comment);
+-}
+-
+-struct mpd_song *mpd_song_new(void) {
+-	struct mpd_song *ret = malloc(sizeof(*ret));
+-
+-	mpd_initSong(ret);
+-
+-	return ret;
+-}
+-
+-void mpd_song_free(struct mpd_song *song) {
+-	mpd_finishSong(song);
+ 	free(song);
+ }
+ 
+ struct mpd_song *
+ mpd_song_dup(const struct mpd_song *song)
+ {
+
+=== C136 | group A | typescript | a1=WRONG (PLACEHOLDER_LEFT) a2=WRONG () | adjudicated=-
+a1 comment: 
+a2 comment: 
+--- SNIPPET ---
+// ... existing code ...
+// implementation, close to no-op
+/*@__NO_SIDE_EFFECTS__*/
+export function defineComponent(
+// ... existing code ...
+--- DIFF ---
+@@ -298,13 +298,13 @@
+   unknown extends TypeProps ? true : false,
+   TypeRefs,
+   TypeEl
+ >
+ 
+ // implementation, close to no-op
+-/*! #__NO_SIDE_EFFECTS__ */
++/*@__NO_SIDE_EFFECTS__*/
+ export function defineComponent(
+   options: unknown,
+   extraOptions?: ComponentOptions,
+ ) {
+   return isFunction(options)
+     ? // #8236: extend call and options.name access are considered side-effects
