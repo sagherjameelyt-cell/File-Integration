@@ -1,0 +1,12 @@
+STEP 1 — KEY FINDINGS
+========================================
+Main test set: 1637 samples, 20 languages.
+Original file length: median 1729 tokens, 95th pct 8731, max 16657.
+Files > 8k tokens: 127 | > 16k: 2 | > 32k: 0  -> long-file coverage in main set.
+On average 95.3% of the output is copied unchanged (Weak Point 7: wasted generation).
+Samples with NO anchor line found in original: 1.04%.
+Samples whose anchors ALL appear more than once (ambiguous): 0.24%  (Weak Point 2 preview).
+No-op samples (nothing changes): 0.73%.
+Long-context set: only 51 samples; files > 32k tokens: 9 (Weak Point 1: very small test).
+
+Full tables: summary_by_subset.csv, summary_main_by_language.csv, per_sample_stats.csv

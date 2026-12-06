@@ -1,0 +1,6 @@
+subset,n,orig_tok_mean,orig_tok_median,orig_tok_p95,orig_tok_max,snippet_tok_median,gt_tok_mean,changed_lines_median,copy_share_mean,noop_pct,no_anchor_pct,only_ambiguous_anchor_pct,missing_fields,n_orig_gt_8k,n_orig_gt_16k,n_orig_gt_32k
+chunk_file,1637.0,957.9,533.0,3357.0,16657.0,146.0,984.2,3.0,0.901,0.73,1.16,0.06,0.0,20.0,1.0,0.0
+long_context,51.0,24555.9,22704.0,38507.0,41857.0,157.0,24614.7,3.0,0.995,0.0,0.0,0.0,0.0,51.0,46.0,9.0
+main,1637.0,2822.6,1729.0,8731.0,16657.0,146.0,2848.9,3.0,0.953,0.73,1.04,0.24,0.0,127.0,2.0,0.0
+random_placeholders,1637.0,2822.6,1729.0,8731.0,16657.0,147.0,2848.9,3.0,0.953,0.73,1.04,0.24,0.0,127.0,2.0,0.0
+untrained_languages,647.0,2631.7,1724.0,8099.0,13815.0,133.0,2665.4,3.0,0.952,0.93,2.94,1.24,0.0,36.0,0.0,0.0
