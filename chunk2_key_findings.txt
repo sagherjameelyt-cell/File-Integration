@@ -1,0 +1,16 @@
+CHUNK 2 — REPRODUCTION OF aiXapply
+==================================================
+Engine: hf | GPUs: 2 | decoding: T=0.3, top_p=0.8 (authors' defaults)
+
+SUMMARY (official metric = authors' own scorer):
+       model  subset  n_done  n_expected  official_acc  ci95_low  ci95_high  paper_acc  paper_inside_ci  strict_exact_acc  ast_equiv_acc  pred_parse_rate  abstain_rate  truncated_rate  mean_output_tokens  throughput_tok_s
+ aixapply_rl main600       4         600           1.0       1.0        1.0      0.938            False               1.0            1.0             0.25           0.0             0.0              1926.5              58.8
+aixapply_sft main600       4         600           1.0       1.0        1.0      0.944            False               0.0            1.0             0.25           0.0             0.0              1919.2              56.3
+    qwen3_4b main600       4         600           0.5       0.0        1.0      0.651             True               0.5            0.5             0.25           0.0             0.5              4009.5              28.2
+- aixapply_rl on main600: ours 1.0 (95% CI 1.0-1.0) vs paper 0.938 -> DIFFERENT (paper value outside our CI) | done 4/600
+- aixapply_sft on main600: ours 1.0 (95% CI 1.0-1.0) vs paper 0.944 -> DIFFERENT (paper value outside our CI) | done 4/600
+- qwen3_4b on main600: ours 0.5 (95% CI 0.0-1.0) vs paper 0.651 -> REPRODUCED (paper value inside our CI) | done 4/600
+
+ERROR TYPES (% of each model's errors):
+   model  subset     error_type  count  share_of_errors_%
+qwen3_4b main600 OUTPUT_INVALID      2              100.0

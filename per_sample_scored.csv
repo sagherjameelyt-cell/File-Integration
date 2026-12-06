@@ -1,0 +1,13 @@
+model,subset,uid,language,official_correct,strict_exact,ast_equiv,pred_parses,gt_parses,error_type,patch_errors,side_effect_lines,finish_reason,engine,prompt_tokens,output_tokens,batch_seconds,batch_size
+aixapply_rl,main600,main600-481,c,1.0,1,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,1095,735,9.042,1
+aixapply_rl,main600,main600-883,c,1.0,1,1,1,1,CORRECT,0,0,stop,hf_greedy_promptlookup,1403,890,9.667,1
+aixapply_rl,main600,main600-94,c,1.0,1,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,3155,2749,40.261,1
+aixapply_rl,main600,main600-509,c,1.0,1,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,3811,3332,72.02,1
+aixapply_sft,main600,main600-481,c,1.0,0,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,1095,728,8.574,1
+aixapply_sft,main600,main600-883,c,1.0,0,1,1,1,CORRECT,0,0,stop,hf_greedy_promptlookup,1403,882,9.564,1
+aixapply_sft,main600,main600-94,c,1.0,0,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,3155,2742,41.947,1
+aixapply_sft,main600,main600-509,c,1.0,0,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,3811,3325,76.243,1
+qwen3_4b,main600,main600-481,c,0.0,0,0,0,0,OUTPUT_INVALID,20,46,length,hf_greedy_promptlookup,1095,3026,88.131,1
+qwen3_4b,main600,main600-883,c,1.0,1,1,1,1,CORRECT,0,0,stop,hf_greedy_promptlookup,1403,2264,60.703,1
+qwen3_4b,main600,main600-94,c,1.0,1,1,0,0,CORRECT,0,0,stop,hf_greedy_promptlookup,3155,3713,104.036,1
+qwen3_4b,main600,main600-509,c,0.0,0,0,0,0,OUTPUT_INVALID,54,233,length,hf_greedy_promptlookup,3811,7035,315.967,1

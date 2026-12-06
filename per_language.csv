@@ -1,0 +1,4 @@
+model,language,n,our_acc,ci95_low,ci95_high,paper_acc,ast_equiv_acc
+aixapply_rl,c,4,1.0,1.0,1.0,0.96,1.0
+aixapply_sft,c,4,1.0,1.0,1.0,0.93,1.0
+qwen3_4b,c,4,0.5,0.0,1.0,0.66,0.5

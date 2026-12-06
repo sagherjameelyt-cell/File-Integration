@@ -1,0 +1,4 @@
+uid,subset,language,repos,commit,commit_subject,gt_equals_real_commit,lines_changed_by_real_commit,lines_changed_by_llm_ground_truth,lines_where_gt_and_real_commit_differ
+untrained_languages-261,untrained_languages,csharp,"Workshop2/noobot,noobot/noobot",b1dc7bbda59c05193ef1e5dcfad44f69dcfb0cb0,Allow config.json path to work on non-Windows OS,True,1,1,0
+untrained_languages-383,untrained_languages,css,"hirohisa/Jukeboks,hirohisa/Jukeboks,hirohisa/Jukeboks",99a85d3eb5869188a8d398f52e477af960161ea3,Update img's size to relative,True,2,2,0
+untrained_languages-255,untrained_languages,css,"rhcad/Inkpad,rhcad/Inkpad,rhcad/Inkpad",47eaf69ddfbfeeea9423e1f6accef154b4008c31,Reduce body margin in help.,True,1,1,0

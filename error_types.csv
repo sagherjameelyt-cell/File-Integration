@@ -1,0 +1,2 @@
+model,subset,error_type,count,share_of_errors_%
+qwen3_4b,main600,OUTPUT_INVALID,2,100.0
