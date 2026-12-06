@@ -1,0 +1,10 @@
+fallback_model,rules,n,model_alone_acc_%,rules_alone_acc_%,hybrid_acc_%,model_calls_saved_%,rules_wrong_where_model_right,model_gpu_seconds_alone,model_gpu_seconds_hybrid
+aixapply_rl,R1,600,93.3,55.5,79.3,72.8,95,49512,18555
+aixapply_rl,R2,600,93.3,61.8,84.7,73.7,64,49512,17363
+aixapply_rl,R3,600,93.3,57.0,78.8,74.8,98,49512,17196
+aixapply_sft,R1,600,94.0,55.5,79.7,72.8,97,61585,29460
+aixapply_sft,R2,600,94.0,61.8,85.0,73.7,65,61585,28269
+aixapply_sft,R3,600,94.0,57.0,79.2,74.8,100,61585,28078
+qwen3_4b_nothink,R1,600,51.0,55.5,67.2,72.8,45,49670,19281
+qwen3_4b_nothink,R2,600,51.0,61.8,72.8,73.7,25,49670,18091
+qwen3_4b_nothink,R3,600,51.0,57.0,67.3,74.8,48,49670,17899

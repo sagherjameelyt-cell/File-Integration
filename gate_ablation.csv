@@ -1,0 +1,16 @@
+data,policy,n,applied_%,correct_%,applied_wrong_%,precision_%
+aiXapply (all 5 sets),R4 (no gates),5609,67.1,49.6,17.5,73.9
+aiXapply (all 5 sets),+V3 placeholder,5609,67.1,49.6,17.5,73.9
+aiXapply (all 5 sets),+V3+V2 syntax,5609,58.7,49.5,9.3,84.2
+aiXapply (all 5 sets),+V3+V2+V1 deletion (R4G),5609,55.6,49.4,6.2,88.9
+aiXapply (all 5 sets),"SR = R1 if it passes all checks, else R4G",5609,56.6,49.3,7.3,87.0
+SafeApply-Bench-Realistic,R4 (no gates),9174,97.8,92.2,5.6,94.3
+SafeApply-Bench-Realistic,+V3 placeholder,9174,97.8,92.2,5.6,94.3
+SafeApply-Bench-Realistic,+V3+V2 syntax,9174,95.1,91.8,3.3,96.5
+SafeApply-Bench-Realistic,+V3+V2+V1 deletion (R4G),9174,92.9,90.6,2.3,97.6
+SafeApply-Bench-Realistic,"SR = R1 if it passes all checks, else R4G",9174,93.3,90.2,3.1,96.7
+SafeApply-Bench clean (apply),R4 (no gates),2262,98.1,96.9,1.2,98.8
+SafeApply-Bench clean (apply),+V3 placeholder,2262,98.1,96.9,1.2,98.8
+SafeApply-Bench clean (apply),+V3+V2 syntax,2262,97.4,96.6,0.9,99.1
+SafeApply-Bench clean (apply),+V3+V2+V1 deletion (R4G),2262,96.2,95.4,0.8,99.1
+SafeApply-Bench clean (apply),"SR = R1 if it passes all checks, else R4G",2262,98.0,97.8,0.2,99.8

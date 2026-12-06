@@ -1,0 +1,895 @@
+A) SafeRules (SR) still applied WRONG — the residual silent errors
+
+===== aiXapply/main/P0_as_given main-10 [c++] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -187,2 +187,10 @@
+ 
++    itempHeaderValue.append(at, length);
++    return 0;
++}
++
++int
++QHttpClientPrivate::headersComplete(http_parser*) {
++    Q_ASSERT(ilastResponse);
++
+     // Insert last remaining header
+
+===== aiXapply/main/P0_as_given main-56 [javascript] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -913,128 +913,2 @@
+ 
+-Test.prototype._end = function (implicit) {
+-  clearTimeout(this._timer)
+-  // Emiting the missing tests can trigger a call to end()
+-  // guard against that with the 'ending' flag
+-  this._ending = true
+-  var missing = this._plan - this._count
+-  while (missing > 0) {
+-    this.fail('missing test', { at: false })
+-    missing--
+-  }
+-
+-  if (this._plan === -1) {
+-    this.plan(this._count)
+-  }
+-
+-  var final = {
+-    plan: { start: 1, end: this._plan },
+-    count: this._count,
+-    pass: this._pass,
+-    ok: this._ok
+-  }
+-
+-  if (this._fail) {
+-    final.fail = this._fail
+-  }
+-
+-  if (this._bailedOut) {
+-    final.bailout = true
+-  }
+-
+-  if (this._todo) {
+-    final.todo = this._todo
+-  }
+-
+-  if (this._skip) {
+-    final.skip = this._skip
+-  }
+-
+-  this._ended = true
+-
+-  // This is nice, but too noisy.
+
+===== aiXapply/main/P0_as_given main-58 [ini] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -30,2 +30,10 @@
+ omar.home=../openxds-registry-adapter-omar/src/main/resources
++
++#
++# The base directory for omar run time files
++# Default is <user.home>/omar/<version_tag>
++# Best to leave it unspecified and go with defaults.
++# May be used as variable in property values when pre-fixed by $ (e.g. $omar.home )
++#
++omar.home=src/main/resources
+ 
+
+===== aiXapply/main/P0_as_given main-66 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,3 +1 @@
+-from mutmut import mutate, count_mutations, ALL, Context, list_mutations
+-import pytest
+ 
+
+===== aiXapply/main/P0_as_given main-71 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,10 +1 @@
+-"""Manages retrieving data from our GPSD daemon"""
+-import threading
+-import logging
+-import Queue
+-import time
+-import calendar
+-import re
+-from gps import *
+-from skypi.Manager import Event
+ 
+
+===== aiXapply/main/P0_as_given main-85 [dockerfile] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -52,2 +52,7 @@
+     /bin/bash -c "source activate python2 && pip install --no-cache-dir bioblend galaxy-ie-helpers"
++
++# Now for a python2 environment
++RUN conda create -p $CONDA_DIR/envs/python2 python=2.7 ipykernel numpy pandas scikit-learn rpy2 \
++    biopython scikit-image matplotlib scipy seaborn sympy cython patsy statsmodels cloudpickle dill numba bokeh && conda clean -yt && \
++    /bin/bash -c "source activate python2 && pip install --no-cache-dir bioblend"
+ 
+
+===== aiXapply/main/P0_as_given main-87 [markdown] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,7 +1 @@
+-# How to contribute
+-
+-So you want to contribute to Mycroft?
+-This should be as easy as possible for you but there are a few things to consider when contributing.
+-The following guidelines for contribution should be followed if you want to submit a pull request.
+-
+ ## How to prepare
+
+===== aiXapply/main/P0_as_given main-103 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,9 +1 @@
+-from babel.dates import format_date
+-from babel.numbers import format_currency
+-from django.contrib.sites.models import Site
+-from django.core.mail import EmailMultiAlternatives
+-from django.template.loader import get_template
+-from django.template import Context
+-from django.utils.translation import ugettext_lazy as _
+-from celery import task
+ 
+
+===== aiXapply/main/P0_as_given main-125 [text] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -21,2 +21,10 @@
+ Moving cursor outside the specified area has undefined effect.
++-----------------------------------------------------------------------------
++Move cursor location		<ESC>[#row#;#column#H	#row# = 0 .. 13
++				<ESC>[#row#;#column#f	#colunn# = 0 .. 31
++
++Leaving both values undefined moves to (0,0):
++<ESC>[H is equal to <ESC>[0;0H
++
++Moving cursor outside defined area has undefined effect.
+ -----------------------------------------------------------------------------
+
+===== aiXapply/main/P0_as_given main-154 [c] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -50,2 +50,11 @@
+ #include <QMutex>
++
++#ifndef DEBUGUTIL_H
++#define DEBUGUTIL_H
++
++#include <QEventLoop>
++#include <QTimer>
++#include <QThread>
++#include <QTest>
++#include <QProcess>
+ 
+
+===== aiXapply/main/P0_as_given main-163 [c] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -55,2 +55,4 @@
+ 
++/* Remove #ifdef HAVE_CAPSICUM and #include <sys/capsicum.h> */
++
+ static void
+
+===== aiXapply/main/P0_as_given main-173 [json] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -16,2 +16,6 @@
+     "url": "https://github.com/youngmountain/generator-node-gulp"
++  },
++  "repository": {
++    "type": "git",
++    "url": "https://github.com/stefanbuck/generator-node-gulp"
+   },
+
+===== aiXapply/main/P0_as_given main-176 [typescript] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -25,3 +25,3 @@
+ 
+-  /* @ngInject */
++/* @ngInject */
+   constructor(
+@@ -41,21 +41,2 @@
+       });
+-    }
+-  }
+-
+-  private createDefaultApplication() {
+-    this.activeApplication = this.createNewApplication();
+-    this.applications.push(this.activeApplication!);
+-    this.notifyObserversOfAppChange();
+-  }
+-
+-  /** @callback */
+-  onApplicationDeinit(application: WebApplication) {
+-    removeFromArray(this.applications, application);
+-    if (this.activeApplication === application) {
+-      this.activeApplication = undefined;
+-    }
+-    if (this.applications.length === 0) {
+-      this.createDefaultApplication();
+-    } else {
+-      this.notifyObserversOfAppChange();
+     }
+
+===== aiXapply/main/P0_as_given main-194 [c] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,3 +1 @@
+-/* See LICENSE file for copyright and license details. */
+-
+ /* appearance */
+
+===== aiXapply/main/P0_as_given main-232 [java] category=T1_whitespace_only
+--- ground_truth
++++ rules_output
+@@ -19,3 +19,3 @@
+  *
+-*/
++ */
+ package org.apache.airavata.xbaya.interpreter;
+
+===== aiXapply/main/P0_as_given main-237 [ini] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -137 +137,2 @@
+ privacy_policy_var_a=Kami peduli akan privasi dan tentang bagaimana Anda membuat pilihan yang tepat. Kami ingin Anda memahami bahwa rincian pembayaran Anda akan diproses oleh <a href="https://stripe.com/privacy/">Stripe</a> (untuk kartu kredit/debit) atau <a href="https://www.paypal.com/webapps/mpp/ua/privacy-full">Paypal</a>, dan catatan atas sumbangan Anda akan disimpan oleh Mozilla.
++# remove privacy_policy_var_b line
+
+===== aiXapply/main/P0_as_given main-243 [markdown] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -113,2 +113,16 @@
+ The type must be one of the following:
++
++The units can be the following:
++- degree C
++- degree F
++- H2O ppm
++- CO2 ppm
++- CO ppm
++- NOX ppm
++- Small particles ppm
++- Gram
++- Watt
++- WattHour
++
++The type must be one of the following:
+ - Thermometer
+
+===== aiXapply/main/P0_as_given main-279 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,3 +1 @@
+-#!/usr/bin/env python
+-# -*- coding: utf-8 -*-
+ 
+
+===== aiXapply/main/P0_as_given main-287 [javascript] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -59,6 +59,2 @@
+ 
+-  env.helpers.rawjson = function(obj) {
+-    return JSON.stringify(obj);
+-  };
+-
+   callback();
+@@ -71,2 +67,8 @@
+   };
++
++  env.helpers.rawjson = function(obj) {
++    return JSON.stringify(obj);
++  };
++
++  callback();
+ 
+
+===== aiXapply/main/P0_as_given main-297 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,17 +1,2 @@
+-# CamJam EduKit 3 - Robotics
+-# Worksheet 6 – Measuring Distance
+-import RPi.GPIO as GPIO # Import the GPIO Library
+-import time # Import the Time library
+-# Set the GPIO modes
+-GPIO.setmode(GPIO.BCM)
+-GPIO.setwarnings(False)
+-# Define GPIO pins to use on the Pi
+-pinTrigger = 17
+-pinEcho = 18
+-print("Ultrasonic Measurement")
+ 
+-
+-# Set pins as output and input
+-GPIO.setup(pinTrigger, GPIO.OUT)  # Trigger
+-GPIO.setup(pinEcho, GPIO.IN)      # Echo
+ try:
+
+===== aiXapply/main/P0_as_given main-298 [sql] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -46,2 +46,9 @@
+ 
++-- unnesting the JSON structure
++create function json_names(js json)
++returns table ( name string) external json.names;
++
++create function json_values(js json)
++returns table ( val string) external json.values;
++
+ -- rendering functions
+
+===== aiXapply/main/P0_as_given main-318 [shell] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -104,2 +104,19 @@
+ 
++cat > /etc/systemd/system/studio-celery2.service << EOF
++[Unit]
++Description=studio-celery worker
++After=syslog.target
++After=network.target
++
++[Service]
++Type=simple
++User=studio
++Group=studio
++ExecStart=/opt/studio/bin/celery worker --app=app -l info --concurrency=1
++WorkingDirectory=/opt/studio/webapp
++
++[Install]
++WantedBy=multi-user.target
++EOF
++
+ cat > /etc/systemd/system/aiccu.service << EOF
+
+===== aiXapply/main/P0_as_given main-321 [c++] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -112,2 +112,12 @@
+         throw std::invalid_argument("\"" + str + "\" contains bad comment delimiters: " + start + end);
++    }
++
++    if(start_comment_index == std::string::npos || end_comment_index == std::string::npos)
++    {
++        throw std::invalid_argument("\"" + str + "\" is missing a comment delimiter: " + std::string{start} + std::string{end});
++    }
++
++    if(start_comment_index >= end_comment_index)
++    {
++        throw std::invalid_argument("\"" + str + "\" contains bad comment delimiters: " + std::string{start} + std::string{end});
+     }
+
+===== aiXapply/main/P0_as_given main-335 [java] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -292,2 +292,14 @@
+     @Override
++    public Selector.@NonNull Builder notGameMode(@NonNull final Supplier<? extends GameMode> mode) {
++        return this.notGameMode(mode.get());
++    }
++
++    @Override
++    public Selector.@NonNull Builder notGameMode(@NonNull final GameMode mode) {
++        final ResourceKey key = Sponge.getGame().registries().registry(RegistryTypes.GAME_MODE).valueKey(mode);
++        this.api$handle("gamemode", key.asString(), Tristate.TRUE);
++        return this;
++    }
++
++    @Override
+     public Selector.@NonNull Builder noTeam() {
+
+===== aiXapply/main/P0_as_given main-345 [shell] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -10,2 +10,10 @@
+ BRANCH=$(git symbolic-ref --short HEAD)
++
++# Script to build, deploy and push one of the GWT samples to branch 'gh-pages'
++
++PROGNAME=`basename "$0"`
++SAMPLE_NAME=$1
++SAMPLE_DIR=samples/${SAMPLE_NAME}
++TMP=/tmp/elemento/sample
++ROOT=$PWD
+ 
+
+
+B) R2 applied WRONG on aiXapply — what rules get wrong on LLM snippets
+
+===== main main-232 [java] category=T1_whitespace_only
+--- ground_truth
++++ rules_output
+@@ -19,3 +19,3 @@
+  *
+-*/
++ */
+ package org.apache.airavata.xbaya.interpreter;
+
+===== main main-234 [ini] category=T1_whitespace_only
+
+
+===== main main-1086 [yaml] category=T1_whitespace_only
+--- ground_truth
++++ rules_output
+@@ -54,3 +54,3 @@
+                 export KUBEMARK_NUM_NODES="100"
+-        - 'high-density-100-gce':
++- 'high-density-100-gce':
+             description: 'Run Kubemark high-density (100 pods/node) test on a fake 100 node cluster.'
+
+===== main main-1160 [yaml] category=T1_whitespace_only
+--- ground_truth
++++ rules_output
+@@ -14,3 +14,3 @@
+     - secure: "xYB0j68QKkKTHa2fdVTr8SAmge8FITZCLyIcdIVdc0PcowEHXEgYcGScXYgWUarQrpfshBlf7xV8jRMzLSWj8ut5k52ozRunm1tjSYhHrROQhZIntfuFgEkF7N05o144XslrrESh6L0q6scFMPvOOepHRMbiApYLhTHRAhHFp7Q="
+-  matrix:
++matrix:
+     - GDALVERSION="1.9.2"
+
+===== main main-18 [restructuredtext] category=T2_placeholder_not_recognised
+--- ground_truth
++++ rules_output
+@@ -1,69 +1,2 @@
+-:desc: The Rasa NLU Training Data Format
+-.. _section_dataformat:
+-
+-Training Data Format
+-====================
+-
+-
+-Data Format
+-~~~~~~~~~~~
+-
+-You can provide training data as markdown or as json, as a single file or as a directory containing multiple files.
+-Note that markdown is usually easier to work with.
+-
+-
+-Markdown Format
+----------------
+-
+-Markdown is the easiest Rasa NLU format for humans to read and write.
+-Examples are listed using the unordered
+-list syntax, e.g. minus ``-``, asterisk ``*``, or plus ``+``.
+-Examples are grouped by intent, and entities are annotated as markdown links.
+-
+-.. code-block:: md
+-
+-    ## intent:check_balance
+-    - what is my balance <!-- no entity -->
+-    - how much do I have on my [savings](source_account) <!-- entity "source_account" has value "savings" -->
+-    - how much do I have on my [savings account](source_account:savings) <!-- synonyms, method 1-->
+-
+-    ## intent:greet
+-    - hey
+-    - hello
+-
+-    ## synonym:savings   <!-- synonyms, method 2 -->
+-    - pink pig
+-
+-    ## regex:zipcode
+-    - [0-9]{5}
+-
+-
+-The training data for Rasa NLU is structured into different parts:
+-examples, synonyms, and regex features.
+
+===== main main-99 [restructuredtext] category=T2_placeholder_not_recognised
+--- ground_truth
++++ rules_output
+@@ -1,120 +1,9 @@
+-============================
+-Tensorflow layers and losses
+-============================
++.. existing documentation ...
+ 
+-.. _conv_block:
++Pyramid Pooling
++===============
++.. autofunction:: dataset.models.tf.layers.pyramid_pooling
++    :noindex:
+ 
+-Convolution block
+-=================
+-The module :mod:`.models.tf.layers` includes a :func:`convolution building block <.models.tf.layers.conv_block>`
+-which helps building complex networks in a concise way.
+-
+-The advantages of using ``conv_block`` are:
+-
+-- it helps to create sophisticated networks with fewer lines of code;
+-- it allows to build multidimensional models with the same code (namely 1d, 2d, and 3d);
+-- it contains convenient layers missing in TensorFlow (e.g. separable 1d and 3d convolutions, 1d transposed convolutions, mip);
+-- it uses a fast CuDNN implementation of batch norm;
+-
+-The block consist of predefined layers, among which:
+-
+-- convolutions (as well as dilated, separable and transposed convolutions)
+-- batch normalization
+-- activation
+-- global and spatial max pooling
+-- global and spatial average pooling
+-- maximum intensity projection (mip)
+-- dropout
+-
+-The layers types and order are set by ``layout`` parameter. Thus, for instance, you can easily create
+-a sequence of 4 layers (3x3 convolution, batch norm, relu and max pooling) in one line of code::
+-
+-    x = conv_block(x, layout='cnap', filters=32, kernel_size=3, name='conv1', training=self.is_training)
+-
+-
+-Or a more sophisticated example - a full 14-layer VGG-like model in just 6 lines::
+-
+-    class MyModel(TFModel):
+
+===== main main-132 [restructuredtext] category=T2_placeholder_not_recognised
+--- ground_truth
++++ rules_output
+@@ -1,16 +1,2 @@
+-..
+-      Copyright 2011-2012 OpenStack Foundation
+-      All Rights Reserved.
+-
+-      Licensed under the Apache License, Version 2.0 (the "License"); you may
+-      not use this file except in compliance with the License. You may obtain
+-      a copy of the License at
+-
+-          http://www.apache.org/licenses/LICENSE-2.0
+-
+-      Unless required by applicable law or agreed to in writing, software
+-      distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+-      WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+-      License for the specific language governing permissions and limitations
+-      under the License.
++.. existing license header ...
+ 
+@@ -20,13 +6,3 @@
+ 
+-Keystone is an OpenStack service that provides API client authentication,
+-service discovery, and distributed multi-tenant authorization by implementing
+-`OpenStack's Identity API`_.
+-
+-This documentation is primarily targeted towards contributors of the project,
+-and assumes that you are already familiar with Keystone from an `end-user
+-perspective`_; however, end users, deployers, and operators will also find it
+-useful.
+-
+-.. _`OpenStack's Identity API`: http://developer.openstack.org/api-ref/identity/v3
+-.. _`end-user perspective`: http://docs.openstack.org
++.. existing description paragraph ...
+ 
+@@ -36,3 +12,7 @@
+ 
++.. _`OpenStack's Identity API`: http://developer.openstack.org/api-ref/identity/v3
++.. _`end-user perspective`: http://docs.openstack.org
+ .. _`source tree`: http://git.openstack.org/cgit/openstack/keystone/tree/doc/source
++
++.. rest of documentation generation text ...
+ 
+@@ -52,82 +32,2 @@
+ 
+
+===== main main-158 [restructuredtext] category=T2_placeholder_not_recognised
+--- ground_truth
++++ rules_output
+@@ -9,79 +9,2 @@
+ 
+-  1. the field's `default`_ when it is specified, or
+-  2. empty ``str`` if the field is `blank`_ and not `null`_, or
+-  3. null.
+-
+-  Existing database records can be upgraded with a `data migration`_.
+-* Added support for Django 2.2.
+-* Tests are now included in the sdist package.
+-
+-.. _default: https://docs.djangoproject.com/en/dev/ref/models/fields/#django.db.models.Field.default
+-.. _blank: https://docs.djangoproject.com/en/dev/ref/models/fields/#django.db.models.Field.blank
+-.. _null: https://docs.djangoproject.com/en/dev/ref/models/fields/#django.db.models.Field.null
+-.. _data migration: https://docs.djangoproject.com/en/dev/topics/migrations/#data-migrations
+-
+-2.2.0 (2019-01-27)
+-------------------
+-
+-* Added support for null=True
+-
+-
+-2.1.0 (2018-10-28)
+-------------------
+-
+-* Removed hardcoded dependency to phonenumbers library. Now developers have to
+-  manually install either phonenumbers or phonenumberslite.
+-* Added Romanian locale
+-* Added Bangla locale
+-* Update French locale
+-* Update Italian locale
+-
+-
+-2.0.1 (2018-08-19)
+-------------------
+-
+-* Statically depend on phonenumbers
+-  Previously the phonenumberslight dependency was used dynamically in setup.py
+-  if it already was installed, causing problems with building wheels and
+-  with pipenv.
+-* Added Ukrainian locale
+-* Added Simplified Chinese locale
+-
+-
+
+===== main main-62 [restructuredtext] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -45,859 +45,2 @@
+ 
+--  Fixed a bug that prevented HTCondor from starting on Amazon AWS Fargate
+-   and other container based systems where HTCondor was started as root,
+-   but without the Linux capability CAP_SYS_RESOURCE.
+-   :ticket:`7470`
+-
+--  Fixed a bug where *condor_ssh_to_job* could fail for Docker Universe jobs if
+-   the HTCondor binaries are installed in a non-default location.
+-   :ticket:`7613`
+-
+--  Fixed a bug whereby the ``MemoryUsage`` attribute in the job classad for a Docker Universe job
+-   failed to report the maximum memory usage of the job, but instead
+-   reported either zero or the current memory usage.
+-   :ticket:`7527`
+-
+--  Fixed a bug that prevented jobs with *stream_output* or *stream_error*
+-   to append to a file greater than 2Gb when running with a 32 bit shadow
+-   :ticket:`7547`
+-
+--  The *condor_annex* tool can again use Spot Fleets, after an unnannounced
+-   API change by Amazon Web Services.
+-   :ticket:`7489`
+-
+--  Fixed a bug that prevented *condor_ssh_to_job* from working when the
+-   job was in a container and there was a submit file argument
+-   :ticket:`7506`
+-
+--  The *condor_wait* tool is again as efficient when waiting forever as when
+-   given a deadline on the command line.
+-   :ticket:`7458`
+-
+--  Fixed a problem where the Kerberos realm would not be set when there is no
+-   mapping from domain to realm and security debugging is not enabled.
+-   :ticket:`7492`
+-
+--  Fixed an issue where ``STARTD_NAME`` was ignored if the *condor_master* was
+-   started with the **-d** flag to enable dynamic directories.
+-   :ticket:`7585`
+-
+--  The *condor_collector* will no longer wait forever on an incoming command when
+-   only a few bytes of the command are sent and the socket is left open.  This change
+-   is intended to prevent having a port scanner DOS the Collector.
+
+===== main main-78 [javascript] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -1,54 +1,2 @@
+-import React from 'react';
+-import { PageSection, Title, PageNavigation, PageGroup, PageSectionVariants, Nav, NavList, NavItem } from '@patternfly/react-core';
+-import { css } from '@patternfly/react-styles';
+-import ExternalLinkAltIcon from '@patternfly/react-icons/dist/esm/icons/external-link-alt-icon';
+-import { Router, useLocation } from '@reach/router';
+-import { CSSVariables, PropsTable, TableOfContents, Link, AutoLinkHeader, InlineAlert } from '../components';
+-import { capitalize, getTitle, slugger } from '../helpers';
+-import './mdx.css';
+-
+-const MDXChildTemplate = ({
+-  Component,
+-  source,
+-  toc = [],
+-  index = 0
+-}) => {
+-  const {
+-    propComponents = [],
+-    sourceLink,
+-    cssPrefix = [],
+-    optIn,
+-    beta,
+-    katacodaBroken,
+-    katacodaLayout
+-  } = Component.getPageData();
+-  const cssVarsTitle = cssPrefix.length > 0 && 'CSS variables';
+-  const propsTitle = propComponents.length > 0 && 'Props';
+-  if (propsTitle && !toc.find(item => item.text === propsTitle)) {
+-    toc.push({ text: propsTitle });
+-    toc.push(propComponents.map(propComponent => ({ text: propComponent.name })));
+-  }
+-  if (cssVarsTitle && !toc.find(item => item.text === cssVarsTitle)) {
+-    toc.push({ text: cssVarsTitle });
+-  }
+-  // We don't add `id`s in anchor-header.js for items where id === slugger(text)
+-  // in order to save ~10KB bandwidth.
+-  if (toc.length > 1) {
+-    const ensureID = tocItem => {
+-      if (Array.isArray(tocItem)) {
+-        tocItem.forEach(ensureID);
+-      }
+-      else if (!tocItem.id) {
+-        tocItem.id = slugger(tocItem.text)
+
+===== main main-163 [c] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -55,2 +55,4 @@
+ 
++/* Remove #ifdef HAVE_CAPSICUM and #include <sys/capsicum.h> */
++
+ static void
+
+===== main main-237 [ini] category=T3_gt_does_not_contain_snippet
+--- ground_truth
++++ rules_output
+@@ -137 +137,2 @@
+ privacy_policy_var_a=Kami peduli akan privasi dan tentang bagaimana Anda membuat pilihan yang tepat. Kami ingin Anda memahami bahwa rincian pembayaran Anda akan diproses oleh <a href="https://stripe.com/privacy/">Stripe</a> (untuk kartu kredit/debit) atau <a href="https://www.paypal.com/webapps/mpp/ua/privacy-full">Paypal</a>, dan catatan atas sumbangan Anda akan disimpan oleh Mozilla.
++# remove privacy_policy_var_b line
+
+===== main main-56 [javascript] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -913,128 +913,2 @@
+ 
+-Test.prototype._end = function (implicit) {
+-  clearTimeout(this._timer)
+-  // Emiting the missing tests can trigger a call to end()
+-  // guard against that with the 'ending' flag
+-  this._ending = true
+-  var missing = this._plan - this._count
+-  while (missing > 0) {
+-    this.fail('missing test', { at: false })
+-    missing--
+-  }
+-
+-  if (this._plan === -1) {
+-    this.plan(this._count)
+-  }
+-
+-  var final = {
+-    plan: { start: 1, end: this._plan },
+-    count: this._count,
+-    pass: this._pass,
+-    ok: this._ok
+-  }
+-
+-  if (this._fail) {
+-    final.fail = this._fail
+-  }
+-
+-  if (this._bailedOut) {
+-    final.bailout = true
+-  }
+-
+-  if (this._todo) {
+-    final.todo = this._todo
+-  }
+-
+-  if (this._skip) {
+-    final.skip = this._skip
+-  }
+-
+-  this._ended = true
+-
+-  // This is nice, but too noisy.
+
+===== main main-66 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,3 +1 @@
+-from mutmut import mutate, count_mutations, ALL, Context, list_mutations
+-import pytest
+ 
+
+===== main main-71 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,10 +1 @@
+-"""Manages retrieving data from our GPSD daemon"""
+-import threading
+-import logging
+-import Queue
+-import time
+-import calendar
+-import re
+-from gps import *
+-from skypi.Manager import Event
+ 
+
+===== main main-90 [python] category=T4_rules_dropped_original_lines
+--- ground_truth
++++ rules_output
+@@ -1,5 +1 @@
+-#!/usr/bin/env python2
+-# -*- coding: utf-8 -*-
+-'''
+-Keeps your MPD playlist filled with music you like
+ 
+
+===== main main-1 [go] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -31,2 +31,13 @@
+ 
++	var buf bytes.Buffer
++	io.Copy(&buf, r)
++
++	u, err := url.Parse(buf.String())
++	if err != nil {
++		log.Fatal(err)
++	}
++
++	pprint(u)
++}
++
+ func pprint(u *url.URL) {
+
+===== main main-10 [c++] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -187,2 +187,10 @@
+ 
++    itempHeaderValue.append(at, length);
++    return 0;
++}
++
++int
++QHttpClientPrivate::headersComplete(http_parser*) {
++    Q_ASSERT(ilastResponse);
++
+     // Insert last remaining header
+
+===== main main-58 [ini] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -30,2 +30,10 @@
+ omar.home=../openxds-registry-adapter-omar/src/main/resources
++
++#
++# The base directory for omar run time files
++# Default is <user.home>/omar/<version_tag>
++# Best to leave it unspecified and go with defaults.
++# May be used as variable in property values when pre-fixed by $ (e.g. $omar.home )
++#
++omar.home=src/main/resources
+ 
+
+===== main main-69 [go] category=T5_rules_kept_lines_gt_removed
+--- ground_truth
++++ rules_output
+@@ -37 +37,25 @@
+ }
++	res := []string{}
++	done := false
++	for !done {
++		var gr naming.GlobReply
++		switch err := call.Recv(&gr); err {
++		case nil:
++			switch v := gr.(type) {
++			case naming.GlobReplyEntry:
++				res = append(res, v.Value.Name)
++			case naming.GlobReplyError:
++				return nil, v.Value.Error
++			}
++		case io.EOF:
++			done = true
++		default:
++			return nil, err
++		}
++	}
++	if err := call.Finish(); err != nil {
++		return nil, err
++	}
++	sort.Strings(res)
++	return res, nil
++}
+

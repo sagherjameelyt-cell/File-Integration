@@ -1,0 +1,169 @@
+===== main-2 status=not_found
+
+# ... existing imports ...
+
+from ceres import getTree, CorruptNode, NoData, NodeDeleted, NodeNotFound, SliceDeleted,\
+    SliceGapTooLarge, TimeSeriesData, InvalidAggregationMethod
+
+# ... rest of code remains the same until CeresArchiveNodeReadTest ...
+
+  # ... existing test methods in CeresArchiveNodeReadTest ...
+
+  def test_archives_read_goes_across_slices(self):
+    self.ceres_node.read(900, 1500)
+    self.ceres_slices[0].read.assert_called_once_with(1200, 1500)
+    self.ceres_slices[1].read.assert_called_once_with(900, 1200)
+
+  def test_archives_read_across_slices_merges_results_average(self):
+    result = self.ceres_node.read(900, 1500)
+    self.assertEqual([0, 1, 2, 3, 4, 0.5, 2.5, 4.5, 6.5, 8], result.values)
+
+  def test_archives_read_across_slices_merges_results_sum(self):
+    self.ceres_node.aggregationMethod = 'sum'
+    result = self.ceres_node.read(900, 1500)
+    self.assertEqual([0, 1, 2, 3, 4, 1, 5, 9, 13, 16], result.values)
+
+  def test_archives_read_across_slices_merges_results_last(self):
+    self.ceres_node.aggregationMethod = 'last'
+    result = self.ceres_node.read(900, 1500)
+    self.assertEqual([0, 1, 2, 3, 4, 1, 3, 5, 7, 9], result.values)
+
+  def test_archives_read_across_slices_merges_results_max(self):
+
+===== main-5 status=not_found
+
+        # ... existing code through trange assignment ...
+        self.trange=kwargs.get('trange',[-0.01,2.2])
+
+#    @staticmethod
+    def fromshot(self, shotnum, camera, **kwargs):
+        # first of all define the proper los
+
+    def channels(self, **kwargs):
+        """
+        Return the names of the channels as stored in the tree
+        """
+        if (self.camera < 10):
+            _str = '0' + str(self.camera)
+        else:
+            _str = str(self.camera)
+        _Names = self.conn.tdi(r'\base::xtomo:array_0' + _str + ':source')
+        if np.size(self.los) != 20:
+            _Names = _Names[self.los]
+        return _Names
+
+
+
+class camera(XTOMO):
+    # ... rest of code ...
+
+
+===== main-21 status=not_found
+
+# ... existing code ...
+             'PERSON_1': ('leaf', 'ID', 'ID_NUMBER', None),
+             'PERSON_2': ('leaf', 'ST', 'FAMILY_NAME', None),
+             'PERSON_3': ('leaf', 'ST', 'GIVEN_NAME', None),
+# ... existing code ...
+             'PHYSICIAN_1': ('leaf', 'ID', 'PHYSICIAN_ID', None),
+# ... existing code ...
+             'PHYSICIAN_2': ('leaf', 'ST', 'FAMILY_NAME', None),
+             'PHYSICIAN_3': ('leaf', 'ST', 'GIVEN_NAME', None),
+# ... existing code ...
+             'PN': ('sequence',
+                    (('PN_1', (0, 1)),
+                     ('PN_2', (0, 1)),
+                     ('PN_3', (0, 1)),
+                     ('PN_4', (0, 1)),
+                     ('PN_5', (0, 1)),
+                     ('PN_6', (0, 1)))),
+             'PN_1': ('leaf', 'ST', 'FAMILY_NAME', None),
+             'PN_2': ('leaf', 'ST', 'GIVEN_NAME', None),
+# ... rest of code ...
+
+
+===== main-22 status=not_found
+
+#!/usr/bin/env python3
+# Copyright (c) 2016 The Bitcoin Core developers
+# Distributed under the MIT software license, see the accompanying
+# file COPYING or http://www.opensource.org/licenses/mit-license.php.
+
+from test_framework.test_framework import BitcoinTestFramework
+from test_framework.util import *
+from test_framework.mininode import CTransaction, NetworkThread
+from test_framework.blocktools import create_coinbase, create_block, add_witness_commitment
+from test_framework.script import CScript
+from io import BytesIO
+import time
+
+# ... rest of code remains the same until class definition ...
+
+class NULLDUMMYTest(BitcoinTestFramework):
+
+    def __init__(self):
+        super().__init__()
+        self.num_nodes = 1
+        self.setup_clean_chain = True
+
+    def setup_network(self):
+        # ... existing setup_network code ...
+
+    def run_test(self):
+        self.address = self.nodes[0].getnewaddress()
+        self.ms_address = self.nodes[0].addmultisigaddress(1,[self.address])
+        self.wit_address = self.nodes[0].addwitnessaddress(self.address)
+
+===== main-26 status=not_found
+
+"""
+A script to estimate the HIV epidemic model parameters using ABC.
+"""
+
+from apgl.util import *
+from exp.viroscopy.model.HIVGraph import HIVGraph
+from exp.viroscopy.model.HIVABCParameters import HIVABCParameters
+from exp.viroscopy.model.HIVEpidemicModel import HIVEpidemicModel
+from exp.viroscopy.model.HIVRates import HIVRates
+from exp.viroscopy.model.HIVModelUtils import HIVModelUtils
+from exp.viroscopy.model.HIVGraphMetrics import HIVGraphMetrics2
+from exp.viroscopy.model.HIVVertices import HIVVertices
+from apgl.predictors.ABCSMC import ABCSMC
+from exp.sandbox.GraphMatch import GraphMatch
+
+import logging
+import sys
+import numpy
+import multiprocessing
+
+assert False, "Must run with -O flag"
+
+# ... existing logging setup and numpy settings ...
+
+#First try the experiment on some toy data 
+resultsDir = PathDefaults.getOutputDir() + "viroscopy/toy/" 
+graphFile = resultsDir + "ToyEpidemicGraph0"
+targetGraph = HIVGraph.load(graphFile)
+
+
+===== main-41 status=not_found
+
+# ... existing code ...
+
+def write_json(path, data, api_version=None):
+    """
+    Writes JSON to the given path, including indentation and sorting.
+    """
+    path = os.path.abspath(path)
+    if not os.path.exists(long_path(os.path.dirname(path))):
+        os.makedirs(long_path(os.path.dirname(path)))
+
+    if api_version is not None:
+        data['version'] = api_version
+
+    with long_path_open(path, 'w') as fd:
+        json.dump(data, fd, indent=4, sort_keys=True)
+
+# ... rest of code ...
+
+

@@ -1,0 +1,306 @@
+===== aiXapply/main main-9 [java]
+--- SNIPPET (first 40 lines) ---
+@Override
+            public GanttDate getHoursAdvanceEndDate() {
+                OrderElement orderElement = taskElement.getOrderElement();
+
+                EffortDuration assignedEffort = EffortDuration.zero();
+                if (orderElement.getSumChargedEffort() != null) {
+                    assignedEffort = orderElement.getSumChargedEffort()
+                            .getTotalChargedEffort();
+                }
+
+                GanttDate result = null;
+                if (!(taskElement instanceof TaskGroup)) {
+                    result = calculateLimitDateByHours(assignedEffort
+                            .toHoursAsDecimalWithScale(2).intValue());
+                }
+
+                if (result == null) {
+                    EffortDuration effort = taskElement.getSumOfAssignedEffort();
+
+                    if (effort.isZero()) {
+                        effort = EffortDuration.hours(orderElement.getWorkHours());
+                        if (effort.isZero()) {
+                            return getBeginDate();
+                        }
+                    }
+                    BigDecimal percentage = new BigDecimal(assignedEffort
+                            .divivedBy(effort).doubleValue()).setScale(2,
+                            RoundingMode.HALF_UP);
+
+                    result = calculateLimitDateByPercentage(percentage);
+
+                }
+
+                return result;
+            }
+            // ... rest of code ...
+
+===== aiXapply/main main-10 [c++]
+--- SNIPPET (first 40 lines) ---
+// ... existing code ...
+
+int
+QHttpClientPrivate::messageBegin(http_parser*) {
+    itempHeaderField.clear();
+    itempHeaderValue.clear();
+
+    return 0;
+}
+
+#define CHECK_FOR_DISCONNECTED  if ( ilastResponse == nullptr ) \
+    return 0;
+
+int
+QHttpClientPrivate::status(http_parser* parser, const char* at, size_t length) {
+    CHECK_FOR_DISCONNECTED
+
+    ilastResponse = new QHttpResponse(isocket);
+    // ... rest of status method ...
+}
+
+int
+QHttpClientPrivate::headerField(http_parser*, const char* at, size_t length) {
+    CHECK_FOR_DISCONNECTED
+    Q_ASSERT(ilastResponse);
+
+    // ... rest of headerField method ...
+}
+
+int
+QHttpClientPrivate::headerValue(http_parser*, const char* at, size_t length) {
+    Q_ASSERT(ilastResponse);
+
+    itempHeaderValue.append(at, length);
+    return 0;
+}
+
+int
+QHttpClientPrivate::headersComplete(http_parser*) {
+    CHECK_FOR_DISCONNECTED
+
+===== aiXapply/main main-18 [restructuredtext]
+--- SNIPPET (first 40 lines) ---
+.. rest of previous sections ...
+
+Visualizing the Training Data
+-----------------------------
+
+If you're using the json format, it's always a good idea to `look` at your data before, during,
+and after training a model. Luckily, there's a
+`great tool <https://github.com/RasaHQ/rasa-nlu-trainer>`__
+for creating training data in rasa's format.
+- created by `@azazdeaz <https://github.com/azazdeaz>`_ -
+and it's also extremely helpful for inspecting and modifying existing data.
+`Rasa Platform <https://rasa.com/products/rasa-platform>`_ (Rasa's commercial product) also has a full-featured UI for annotating data.
+
+
+For the demo data the output should look like this:
+
+.. ... rest of section continues ...
+
+===== aiXapply/main main-33 [python]
+--- SNIPPET (first 40 lines) ---
+
+    def __init__(self, optimizer_class, experiment, optimizer_arguments=None,
+                 write_dir=None, csv_write_frequency=1):
+        # ... existing docstring and code ...
+        self._logger = get_logger(self)
+        self._logger.info("Initializing experiment assistant.")
+        self._csv_write_frequency = csv_write_frequency
+        self._optimizer = optimizer_class
+        self._optimizer_arguments = optimizer_arguments
+        if self._csv_write_frequency != 0 and write_dir is not None:
+            self._write_dir = write_dir
+        self._experiment = experiment
+        self._init_optimizer()
+        self._write_state_to_file()
+
+        self._logger.info("Experiment assistant successfully initialized.")
+
+
+===== aiXapply/main main-35 [yaml]
+--- SNIPPET (first 40 lines) ---
+#############
+# HTML Head #
+#############
+
+author: "Rohan Chandra"
+lang: "en"
+title: "Rohan Chandra"
+favicon: "/img/gohan.ico"
+description: "Blog and website of Rohan Chandra, blogging mainly for math and grad admissions in the near future."
+keywords: "personal, jekyll, theme"
+
+aboutme: "Welcome to my website. My name is Rohan Chandra. I am a senior pursuing electronics and communication at Delhi Technological University, New Delhi, India. My hobbies are playing chess and mathemagics. The latter is a just a fancy term for vedic math or speed math. My favorite game is the one where you take apart the number from the number plate of the car in front of you and multiply it in your head. My record is 13 cars in 56 seconds. So the take away is you probably shouldn't get into a car with me. 
+
+Thanks for visiting my site." #\SARTHAK
+
+# ... rest of code ...
+
+===== aiXapply/main main-42 [javascript]
+--- SNIPPET (first 40 lines) ---
+modules:{// cfg for stack of things from 'app_modules'
+    // order matters: before auth module there are no restrictions to config
+
+    // NOTE config: one level copy of this properties into default settings
+        suprolftpd:{// hardcoded data path is '$PWD/data/suprolftpd/'
+            OBJ:OBJ
+        },
+        // ... existing code ...
+       ,shoesupro:{
+           OBJ:OBJ,// same as in `suprolftpd`
+           db_name: DB,// same as in `supromongod`
+           dependencies:{ userman: '+', supromongod: '+', suprolftpd: '+' }
+        }
+    },
+    // ... rest of code ...
+
+===== aiXapply/main main-54 [c]
+--- SNIPPET (first 40 lines) ---
+/* Check value length */
+    if (avaValue->len > maxLen + 3) {  /* must be room for "..." */
+	/* avaValue is a UTF8 string, freshly allocated and returned to us 
+	** by CERT_DecodeAVAValue just above, so we can modify it here.
+	** See if we're in the middle of a multi-byte UTF8 character.
+	*/
+	while (((avaValue->data[maxLen] & 0xc0) == 0x80) && maxLen > 0) {
+	   maxLen--;
+	}
+	/* add elipsis to signify truncation. */
+	avaValue->data[maxLen++] = '.'; 
+	avaValue->data[maxLen++] = '.';
+	avaValue->data[maxLen++] = '.';
+	avaValue->data[maxLen] = 0;
+	avaValue->len = maxLen;
+    }
+
+    /* ... keep existing code through tmpBuf[len++] = '=' ... */
+    
+    /* escape and quote as necessary - don't quote hex strings */
+    if (hexValue) {
+        /* appent avaValue to tmpBuf */
+	if (avaValue->len + len + 1 > sizeof tmpBuf) {
+	    PORT_SetError(SEC_ERROR_LIBRARY_FAILURE);
+	    rv = SECFailure;
+    	} else {
+	    PORT_Strncpy(tmpBuf+len, (char *)avaValue->data, avaValue->len + 1);
+	    rv = SECSuccess;
+	}
+    } else 
+	rv = CERT_RFC1485_EscapeAndQuote(tmpBuf+len, sizeof(tmpBuf)-len, 
+		    		     (char *)avaValue->data, avaValue->len);
+    /* ... rest of code ... */
+
+===== aiXapply/main main-56 [javascript]
+--- SNIPPET (first 40 lines) ---
+// ... existing code ...
+
+Test.prototype.test = function test (name, extra, cb) {
+  if (this._bailedOut) {
+    return
+  }
+
+  if (this._autoendTimer) {
+    clearTimeout(this._autoendTimer)
+  }
+
+  if (typeof name === 'function') {
+    cb = name
+    name = ''
+    extra = {}
+  } else if (typeof extra === 'function') {
+    cb = extra
+    extra = {}
+  }
+
+  if (!cb) {
+    extra = extra || {}
+    extra.todo = true
+  } else if (typeof cb !== 'function') {
+    throw new Error('test() requires a callback')
+  }
+
+  if (!name && cb && cb.name) {
+    name = cb.name
+  }
+
+  if (extra.skip || extra.todo) {
+    return this.pass(name, extra)
+  }
+
+  // will want this captured now in case child fails.
+  if (!hasOwn(extra, 'at')) {
+    extra.at = stack.at(test)
+  }
+
+
+===== aiXapply/main main-58 [ini]
+--- SNIPPET (first 40 lines) ---
+# ... existing code ...
+
+#
+# The base directory for omar run time files
+# Default is <user.home>/omar/<version_tag>
+# Best to leave it unspecified and go with defaults.
+# May be used as variable in property values when pre-fixed by $ (e.g. $omar.home )
+#
+omar.home=../openxds-registry-adapter-omar/src/main/resources
+
+# ... rest of code ...
+
+===== aiXapply/main main-62 [restructuredtext]
+--- SNIPPET (first 40 lines) ---
+Bugs Fixed:
+
+-  Fixed a bug where jobs that set stream_output = true would fail
+   in a confusing way when the disk on the submit side is full.
+   :ticket:`7596`
+
+-  Fixed a bug with accounting groups with quota where the quota was incorrectly
+   calculated when the submitter had jobs requesting more than one cpu.
+   This bug was introduced in 8.8.3.
+   :ticket:`7602`
+
+-  Fixed a bug that caused the negotiator to crash when RequestCpus = 0
+   and depth first filling was on.
+   :ticket:`7583`
+
+.. rest of Bugs Fixed entries remain the same ...
+
+===== aiXapply/main main-66 [python]
+--- SNIPPET (first 40 lines) ---
+
+# ... existing code ...
+
+def test_bug_github_issue_18():
+    source = """@register.simple_tag(name='icon')
+def icon(name):
+    if name is None:
+        return ''
+    tpl = '<span class="glyphicon glyphicon-{}"></span>'
+    return format_html(tpl, name)"""
+    mutate(Context(source=source))
+
+
+def test_bug_github_issue_19():
+    source = """key = lambda a: "foo"
+filters = dict((key(field), False) for field in fields)"""
+    mutate(Context(source=source))
+
+
+===== aiXapply/main main-71 [python]
+--- SNIPPET (first 40 lines) ---
+
+# ... existing code ...
+
+class Gpslocation(object):
+	"""Holds the current GPSStatus including location"""
+	
+	# ... keep __init__ method ...
+
+	def getgoogleurl(self):
+		return 'https://www.google.com/maps/place/@%s,%s,z16' % (self.lattitude, self.longtitude)
+
+

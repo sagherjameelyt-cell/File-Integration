@@ -1,0 +1,6 @@
+subset,n,gt_missing_some_snippet_line_pct,gt_contains_placeholder_pct,snippet_no_leading_ph_pct,snippet_freestyle_ph_pct
+chunk_file,1637,7.6,0.0,30.2,3.8
+long_context,51,0.0,0.0,17.6,3.9
+main,1637,2.4,0.0,30.2,3.8
+random_placeholders,1637,46.4,0.0,50.2,3.5
+untrained_languages,647,3.6,0.0,16.4,1.7

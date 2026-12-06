@@ -1,0 +1,13 @@
+fallback_model,rules_first,n,model_alone_acc_%,hybrid_acc_%,acc_change_pts,model_calls_saved_%,rules_wrong_where_model_right,rules_right_where_model_wrong,gpu_seconds_saved_%
+aixapply_rl,R3,600,93.3,78.8,-14.5,74.8,98,11,65.3
+aixapply_rl,R4G,600,93.3,93.5,0.2,63.5,10,11,58.6
+aixapply_rl,SR,600,93.3,89.2,-4.2,70.5,39,14,62.2
+aixapply_rl,SR5,600,93.3,85.0,-8.3,76.8,64,14,68.1
+aixapply_sft,R3,600,94.0,79.2,-14.8,74.8,100,11,54.4
+aixapply_sft,R4G,600,94.0,94.2,0.2,63.5,10,11,48.8
+aixapply_sft,SR,600,94.0,89.7,-4.3,70.5,38,12,51.8
+aixapply_sft,SR5,600,94.0,85.2,-8.8,76.8,65,12,56.7
+qwen3_4b_nothink,R3,600,51.0,67.3,16.3,74.8,48,146,64.0
+qwen3_4b_nothink,R4G,600,51.0,77.5,26.5,63.5,3,162,57.1
+qwen3_4b_nothink,SR,600,51.0,76.3,25.3,70.5,16,168,60.8
+qwen3_4b_nothink,SR5,600,51.0,75.7,24.7,76.8,25,173,66.8

@@ -1,0 +1,10 @@
+group,method,n,correct_%,applied_wrong_%,refused_%,precision_when_applied_%
+python,R3,590,0.2,15.4,84.4,1.1
+python,SR,590,1.4,7.5,91.2,15.4
+python,SR5,590,1.4,8.0,90.7,14.5
+restructuredtext,R3,152,16.4,78.9,4.6,17.2
+restructuredtext,SR,152,54.6,14.5,30.9,79.0
+restructuredtext,SR5,152,55.3,27.0,17.8,67.2
+all other languages,R3,4867,50.5,24.1,25.4,67.7
+all other languages,SR,4867,54.8,6.4,38.8,89.5
+all other languages,SR5,4867,57.4,10.8,31.8,84.2

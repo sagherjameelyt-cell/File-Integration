@@ -1,0 +1,4 @@
+dataset,ambiguous,bad_snippet,not_found,ok
+SafeApply-Bench,33,0,10,2219
+SafeApply-C4test,19,0,3,4251
+aiXapply,295,22,1512,3780

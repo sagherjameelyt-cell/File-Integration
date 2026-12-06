@@ -1,0 +1,193 @@
+CHUNK 6b — WHY RULES FAIL, SAFE RULES, REALISTIC BENCHMARK (no model, no GPU)
+======================================================================
+R3 = old cascade | R4G = robust + gates | SR = SafeRules (Chunk 6b) | R5G = R4 + tolerant anchors + gates | SR5 = SR, plus R5G when SR finds no anchor
+
+1) Main results:
+        dataset              subset method    n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%
+       aiXapply                main     R3 1637       51.4             15.7       32.9                      76.6
+       aiXapply                main    R4G 1637       56.4              2.3       41.3                      96.1
+       aiXapply                main     SR 1637       57.2              6.1       36.7                      90.4
+       aiXapply                main    R5G 1637       58.8              8.9       32.4                      86.9
+       aiXapply                main    SR5 1637       59.7             10.1       30.2                      85.6
+       aiXapply random_placeholders     R3 1637       28.6             45.4       26.0                      38.6
+       aiXapply random_placeholders    R4G 1637       32.7              2.6       64.7                      92.7
+       aiXapply random_placeholders     SR 1637       33.2              5.3       61.5                      86.2
+       aiXapply random_placeholders    R5G 1637       33.9             12.7       53.4                      72.7
+       aiXapply random_placeholders    SR5 1637       34.5              8.3       57.2                      80.6
+       aiXapply          chunk_file     R3 1637       48.0             16.6       35.4                      74.3
+       aiXapply          chunk_file    R4G 1637       52.5              3.3       44.2                      94.1
+       aiXapply          chunk_file     SR 1637       53.0              8.5       38.5                      86.2
+       aiXapply          chunk_file    R5G 1637       55.8             11.4       32.8                      83.1
+       aiXapply          chunk_file    SR5 1637       56.2             13.9       29.9                      80.1
+       aiXapply untrained_languages     R3  647       55.6             15.9       28.4                      77.8
+       aiXapply untrained_languages    R4G  647       56.7              5.6       37.7                      91.1
+       aiXapply untrained_languages     SR  647       58.4              7.9       33.7                      88.1
+       aiXapply untrained_languages    R5G  647       58.9             11.6       29.5                      83.6
+       aiXapply untrained_languages    SR5  647       60.3             12.8       26.9                      82.5
+       aiXapply        long_context     R3   51       58.8             15.7       25.5                      78.9
+       aiXapply        long_context    R4G   51       64.7              0.0       35.3                     100.0
+       aiXapply        long_context     SR   51       66.7              2.0       31.4                      97.1
+       aiXapply        long_context    R5G   51       66.7              2.0       31.4                      97.1
+       aiXapply        long_context    SR5   51       68.6              2.0       29.4                      97.2
+SafeApply-Bench          fresh_main     R3 1114      100.0              0.0        0.0                     100.0
+SafeApply-Bench          fresh_main    R4G 1114       96.1              1.1        2.8                      98.9
+SafeApply-Bench          fresh_main     SR 1114       98.0              0.2        1.8                      99.8
+SafeApply-Bench          fresh_main    R5G 1114       93.6              3.5        2.9                      96.4
+SafeApply-Bench          fresh_main    SR5 1114       98.0              0.2        1.8                      99.8
+SafeApply-Bench                long     R3  848      100.0              0.0        0.0                     100.0
+SafeApply-Bench                long    R4G  848       95.8              0.4        3.9                      99.6
+SafeApply-Bench                long     SR  848       98.3              0.2        1.4                      99.8
+SafeApply-Bench                long    R5G  848       93.5              2.6        3.9                      97.3
+SafeApply-Bench                long    SR5  848       98.3              0.2        1.4                      99.8
+SafeApply-Bench                hard     R3  300      100.0              0.0        0.0                     100.0
+SafeApply-Bench                hard    R4G  300       91.3              1.3        7.3                      98.6
+SafeApply-Bench                hard     SR  300       95.3              0.3        4.3                      99.7
+SafeApply-Bench                hard    R5G  300       88.7              4.0        7.3                      95.7
+SafeApply-Bench                hard    SR5  300       95.3              0.3        4.3                      99.7
+SafeApply-Bench              refuse     R3  300       99.3              0.7       99.3                       NaN
+SafeApply-Bench              refuse    R4G  300       99.3              0.7       99.3                       NaN
+SafeApply-Bench              refuse     SR  300       99.3              0.7       99.3                       NaN
+SafeApply-Bench              refuse    R5G  300       99.3              0.7       99.3                       NaN
+SafeApply-Bench              refuse    SR5  300       99.3              0.7       99.3                       NaN
+
+2) SafeApply-Bench-Realistic by perturbation:
+     perturbation method    n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%
+       P1_wording     R3 2242       30.3             69.7        0.0                      30.3
+       P1_wording    R4G 2242       95.5              0.8        3.7                      99.2
+       P1_wording     SR 2242       95.8              0.6        3.6                      99.4
+       P1_wording    R5G 2242       93.1              3.1        3.7                      96.8
+       P1_wording    SR5 2242       95.8              0.6        3.6                      99.4
+P2_no_boundary_ph     R3 2262        1.5             98.5        0.0                       1.5
+P2_no_boundary_ph    R4G 2262       87.6              1.5       10.9                      98.3
+P2_no_boundary_ph     SR 2262       84.8              3.9       11.3                      95.6
+P2_no_boundary_ph    R5G 2262       85.5              3.6       10.9                      95.9
+P2_no_boundary_ph    SR5 2262       84.8              3.9       11.3                      95.6
+  P3_indent_drift     R3 1541       75.5             22.6        1.8                      76.9
+  P3_indent_drift    R4G 1541       91.0              4.4        4.5                      95.4
+  P3_indent_drift     SR 1541       89.9              5.6        4.5                      94.2
+  P3_indent_drift    R5G 1541       89.0              6.5        4.5                      93.2
+  P3_indent_drift    SR5 1541       89.9              5.6        4.5                      94.2
+ P4_short_context     R3  867      100.0              0.0        0.0                     100.0
+ P4_short_context    R4G  867       70.1              0.7       29.2                      99.0
+ P4_short_context     SR  867       98.6              0.0        1.4                     100.0
+ P4_short_context    R5G  867       73.0              8.2       18.8                      89.9
+ P4_short_context    SR5  867       98.6              0.0        1.4                     100.0
+         P5_combo     R3 2262        9.3             90.3        0.4                       9.4
+         P5_combo    R4G 2262       87.8              3.6        8.5                      96.0
+         P5_combo     SR 2262       87.0              4.2        8.7                      95.4
+         P5_combo    R5G 2262       85.8              5.7        8.6                      93.8
+         P5_combo    SR5 2262       87.0              4.2        8.7                      95.4
+
+3) SafeApply-Bench-Realistic by file length:
+length method    n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%
+   <2k     R3 2523       33.9             65.9        0.2                      34.0
+   <2k     SR 2523       89.3              5.1        5.6                      94.6
+ 2k-8k     R3 2682       31.2             68.5        0.3                      31.3
+ 2k-8k     SR 2682       90.3              2.8        6.9                      97.0
+8k-32k     R3 3209       31.6             67.7        0.7                      31.8
+8k-32k     SR 3209       90.0              2.3        7.7                      97.5
+ >=32k     R3  760       32.9             66.7        0.4                      33.0
+ >=32k     SR  760       93.7              0.9        5.4                      99.0
+
+4) Verifier gate ablation:
+                         data                                                 policy    n  applied_%  correct_%  applied_wrong_%  precision_%
+        aiXapply (all 5 sets) SR5 = SR + tolerant anchors (R5G) when no anchor found 5609       62.4       51.5             10.9         82.5
+        aiXapply (all 5 sets)                                          R4 (no gates) 5609       62.0       48.7             13.4         78.4
+        aiXapply (all 5 sets)                                        +V3 placeholder 5609       62.0       48.7             13.4         78.4
+        aiXapply (all 5 sets)                                          +V3+V2 syntax 5609       54.5       48.6              6.0         89.1
+        aiXapply (all 5 sets)                               +V3+V2+V1 deletion (R4G) 5609       51.5       48.5              3.0         94.2
+        aiXapply (all 5 sets)              SR = R1 if it passes all checks, else R4G 5609       55.9       49.2              6.7         88.0
+    SafeApply-Bench-Realistic SR5 = SR + tolerant anchors (R5G) when no anchor found 9174       93.3       90.2              3.1         96.7
+    SafeApply-Bench-Realistic                                          R4 (no gates) 9174       95.6       90.1              5.5         94.2
+    SafeApply-Bench-Realistic                                        +V3 placeholder 9174       95.6       90.1              5.5         94.2
+    SafeApply-Bench-Realistic                                          +V3+V2 syntax 9174       93.0       89.6              3.3         96.4
+    SafeApply-Bench-Realistic                               +V3+V2+V1 deletion (R4G) 9174       90.8       88.5              2.3         97.5
+    SafeApply-Bench-Realistic              SR = R1 if it passes all checks, else R4G 9174       93.3       90.2              3.1         96.7
+SafeApply-Bench clean (apply) SR5 = SR + tolerant anchors (R5G) when no anchor found 2262       98.0       97.8              0.2         99.8
+SafeApply-Bench clean (apply)                                          R4 (no gates) 2262       98.1       96.9              1.2         98.8
+SafeApply-Bench clean (apply)                                        +V3 placeholder 2262       98.1       96.9              1.2         98.8
+SafeApply-Bench clean (apply)                                          +V3+V2 syntax 2262       97.4       96.6              0.9         99.1
+SafeApply-Bench clean (apply)                               +V3+V2+V1 deletion (R4G) 2262       96.2       95.4              0.8         99.1
+SafeApply-Bench clean (apply)              SR = R1 if it passes all checks, else R4G 2262       98.0       97.8              0.2         99.8
+
+5) Why applied outputs are wrong (taxonomy):
+                   subset                        category   n method
+               chunk_file              T1_whitespace_only  10     R2
+               chunk_file   T2_placeholder_not_recognised  27     R2
+               chunk_file  T3_gt_does_not_contain_snippet  23     R2
+               chunk_file T4_rules_dropped_original_lines  24     R2
+               chunk_file  T5_rules_kept_lines_gt_removed  92     R2
+             long_context              T1_whitespace_only   1     R2
+             long_context  T5_rules_kept_lines_gt_removed   1     R2
+                     main              T1_whitespace_only   4     R2
+                     main   T2_placeholder_not_recognised  27     R2
+                     main  T3_gt_does_not_contain_snippet  15     R2
+                     main T4_rules_dropped_original_lines  29     R2
+                     main  T5_rules_kept_lines_gt_removed  79     R2
+      random_placeholders              T1_whitespace_only   2     R2
+      random_placeholders   T2_placeholder_not_recognised  30     R2
+      random_placeholders  T3_gt_does_not_contain_snippet 572     R2
+      random_placeholders T4_rules_dropped_original_lines  23     R2
+      random_placeholders  T5_rules_kept_lines_gt_removed  41     R2
+      untrained_languages              T1_whitespace_only   1     R2
+      untrained_languages   T2_placeholder_not_recognised   1     R2
+      untrained_languages  T3_gt_does_not_contain_snippet  12     R2
+      untrained_languages T4_rules_dropped_original_lines  20     R2
+      untrained_languages  T5_rules_kept_lines_gt_removed  43     R2
+          SafeApply-Bench  T5_rules_kept_lines_gt_removed   5     SR
+SafeApply-Bench-Realistic              T1_whitespace_only 125     SR
+SafeApply-Bench-Realistic T4_rules_dropped_original_lines  95     SR
+SafeApply-Bench-Realistic  T5_rules_kept_lines_gt_removed  63     SR
+                 aiXapply              T1_whitespace_only  12     SR
+                 aiXapply  T3_gt_does_not_contain_snippet  65     SR
+                 aiXapply T4_rules_dropped_original_lines 118     SR
+                 aiXapply  T5_rules_kept_lines_gt_removed 183     SR
+
+6) aiXapply ground-truth fidelity (WP5 evidence):
+             subset    n  gt_missing_some_snippet_line_pct  gt_contains_placeholder_pct  snippet_no_leading_ph_pct  snippet_freestyle_ph_pct
+         chunk_file 1637                               7.6                          0.0                       30.2                       3.8
+       long_context   51                               0.0                          0.0                       17.6                       3.9
+               main 1637                               2.4                          0.0                       30.2                       3.8
+random_placeholders 1637                              46.4                          0.0                       50.2                       3.5
+untrained_languages  647                               3.6                          0.0                       16.4                       1.7
+
+6b) By language group (aiXapply, all 5 sets):
+              group method    n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%
+             python     R3  590        0.2             15.4       84.4                       1.1
+             python     SR  590        1.4              7.5       91.2                      15.4
+             python    SR5  590        1.4              8.0       90.7                      14.5
+   restructuredtext     R3  152       16.4             78.9        4.6                      17.2
+   restructuredtext     SR  152       54.6             14.5       30.9                      79.0
+   restructuredtext    SR5  152       55.3             27.0       17.8                      67.2
+all other languages     R3 4867       50.5             24.1       25.4                      67.7
+all other languages     SR 4867       54.8              6.4       38.8                      89.5
+all other languages    SR5 4867       57.4             10.8       31.8                      84.2
+
+6c) How often tolerant anchors were used:
+             subset  tolerant_anchor_used_%
+         chunk_file                     8.6
+       long_context                     2.0
+               main                     6.5
+random_placeholders                     4.3
+untrained_languages                     6.8
+
+7) Refusal census (most common placeholder-like lines in snippets the rules REFUSED, aiXapply):
+python refused (top 15): [('# ... existing code ...', 303), ('# ... rest of code ...', 263), ('// ... existing code ...', 59), ('// ... rest of code ...', 51), ('# ... existing imports ...', 42), ('-- ... rest of code ...', 16), ('<!-- ... rest of code ... -->', 15), ('<!# ... existing code ... -->', 13), ('# ... rest of imports ...', 12), ('-- ... existing code ...', 12), ('<!// ... existing code ... -->', 9), ('<!-- ... existing code ... -->', 9), ('# ... rest of code remains the same ...', 7), ('# ... rest of method ...', 7), ('# ... keep existing methods ...', 7)]
+other languages refused (top 15): [('// ... existing code ...', 806), ('// ... rest of code ...', 486), ('# ... existing code ...', 142), ('<!-- ... existing code ... -->', 94), ('# ... rest of code ...', 83), ('/* ... existing code ... */', 73), ('<!-- ... rest of code ... -->', 65), ('/* ... rest of code ... */', 65), ('// ... existing imports ...', 58), ('// ... keep existing code ...', 52), ('-- ... existing code ...', 49), ('-- ... rest of code ...', 47), ('// ... existing support data ...', 42), ('// ... rest of __compat ...', 42), ('<!# ... existing code ... -->', 26)]
+python solved (top 8): [('# ... existing docstring and code ...', 2), ('# ... keep existing code ...', 2), ('# ... rest of code ...', 2), ('<!-- ... existing docstring and code ... -->', 1), ('-- ... keep existing code ...', 1), ('# ... existing code ...', 1)]
+python rows: n=590  R2 correct=1.5% refused=85.1% wrong=13.4%
+
+HYBRID v2 on the 600 Chunk-2 samples (rules first; model only when rules refuse):
+  fallback_model rules_first   n  model_alone_acc_%  hybrid_acc_%  acc_change_pts  model_calls_saved_%  rules_wrong_where_model_right  rules_right_where_model_wrong  gpu_seconds_saved_%
+     aixapply_rl          R3 600               93.3          78.8           -14.5                 74.8                             98                             11                 65.3
+     aixapply_rl         R4G 600               93.3          93.5             0.2                 63.5                             10                             11                 58.6
+     aixapply_rl          SR 600               93.3          89.2            -4.2                 70.5                             39                             14                 62.2
+     aixapply_rl         SR5 600               93.3          85.0            -8.3                 76.8                             64                             14                 68.1
+    aixapply_sft          R3 600               94.0          79.2           -14.8                 74.8                            100                             11                 54.4
+    aixapply_sft         R4G 600               94.0          94.2             0.2                 63.5                             10                             11                 48.8
+    aixapply_sft          SR 600               94.0          89.7            -4.3                 70.5                             38                             12                 51.8
+    aixapply_sft         SR5 600               94.0          85.2            -8.8                 76.8                             65                             12                 56.7
+qwen3_4b_nothink          R3 600               51.0          67.3            16.3                 74.8                             48                            146                 64.0
+qwen3_4b_nothink         R4G 600               51.0          77.5            26.5                 63.5                              3                            162                 57.1
+qwen3_4b_nothink          SR 600               51.0          76.3            25.3                 70.5                             16                            168                 60.8
+qwen3_4b_nothink         SR5 600               51.0          75.7            24.7                 76.8                             25                            173                 66.8
