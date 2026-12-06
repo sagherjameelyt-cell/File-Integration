@@ -1,0 +1,15 @@
+{
+ "R4G_bench_clean_correct": 95.4,
+ "R4G_bench_clean_silent_wrong": 0.84,
+ "R4G_bench_realistic_correct": 88.5,
+ "R4G_bench_realistic_silent_wrong": 2.27,
+ "R4G_aix_main_correct": 56.4,
+ "R4G_aix_main_silent_wrong": 2.26,
+ "R4G_aix_main_handled": 58.7,
+ "R3_aix_main_silent_wrong": 15.7,
+ "R1_aix_main_silent_wrong": 15.15,
+ "R4_nogates_aix_main_silent_wrong": 3.6,
+ "gate_check_R4_gates_equals_R4G": 1.0,
+ "bench_repos": 63,
+ "clustered_vs_iid_ci_width_ratio_bench_realistic": 1.91
+}

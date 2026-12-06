@@ -1,0 +1,18 @@
+subset,error_type,files,meaning
+chunk_file,T1_whitespace_only,8,only whitespace/indentation differs
+chunk_file,T3_gt_does_not_contain_snippet,18,reference answer does not contain the snippet lines (noisy ground truth)
+chunk_file,T4_rules_dropped_original_lines,45,rules dropped original lines
+chunk_file,T5_rules_kept_lines_gt_removed,68,rules kept lines the reference removed
+long_context,T5_rules_kept_lines_gt_removed,1,rules kept lines the reference removed
+main,T1_whitespace_only,2,only whitespace/indentation differs
+main,T3_gt_does_not_contain_snippet,5,reference answer does not contain the snippet lines (noisy ground truth)
+main,T4_rules_dropped_original_lines,36,rules dropped original lines
+main,T5_rules_kept_lines_gt_removed,57,rules kept lines the reference removed
+random_placeholders,T1_whitespace_only,1,only whitespace/indentation differs
+random_placeholders,T3_gt_does_not_contain_snippet,34,reference answer does not contain the snippet lines (noisy ground truth)
+random_placeholders,T4_rules_dropped_original_lines,23,rules dropped original lines
+random_placeholders,T5_rules_kept_lines_gt_removed,29,rules kept lines the reference removed
+untrained_languages,T1_whitespace_only,1,only whitespace/indentation differs
+untrained_languages,T3_gt_does_not_contain_snippet,8,reference answer does not contain the snippet lines (noisy ground truth)
+untrained_languages,T4_rules_dropped_original_lines,14,rules dropped original lines
+untrained_languages,T5_rules_kept_lines_gt_removed,28,rules kept lines the reference removed

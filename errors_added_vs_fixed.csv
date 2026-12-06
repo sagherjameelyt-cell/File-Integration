@@ -1,0 +1,5 @@
+aixapply_model,cheap_tier,files_it_answers,cheap_right_%,aixapply_right_on_same_files_%,"errors_ADDED (cheap wrong, aiXapply right)","errors_FIXED (cheap right, aiXapply wrong)"
+aixapply_rl,R4G rules,381,97.1,96.9,10,11
+aixapply_rl,SafeApply model (gated),109,68.8,92.7,31,5
+aixapply_sft,R4G rules,381,97.1,96.9,10,11
+aixapply_sft,SafeApply model (gated),109,68.8,93.6,32,5

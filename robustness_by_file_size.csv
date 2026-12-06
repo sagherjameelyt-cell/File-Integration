@@ -1,0 +1,5 @@
+data,file_size,n,correct_%,correct_ci95_clustered,silent_wrong_%,silent_wrong_ci95_clustered,refused_%,precision_when_applied_%,precision_ci95_clustered,handled_%
+Bench clean (apply),<2k tokens,623,95.3,"(93.5, 97.0)",1.77,"(0.8, 2.8)",2.9,98.2,"(97.1, 99.1)",97.1
+Bench clean (apply),2k-6k,520,96.3,"(94.5, 98.0)",0.96,"(0.2, 2.1)",2.7,99.0,"(97.9, 99.8)",97.3
+Bench clean (apply),6k-15k,560,93.6,"(90.9, 96.1)",0.18,"(0.0, 0.6)",6.2,99.8,"(99.4, 100.0)",93.8
+Bench clean (apply),>15k,559,96.2,"(94.4, 97.9)",0.36,"(0.0, 0.9)",3.4,99.6,"(99.1, 100.0)",96.6

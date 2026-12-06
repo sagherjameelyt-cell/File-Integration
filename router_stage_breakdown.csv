@@ -1,0 +1,43 @@
+aixapply_model,router,stage,files,share_%,accuracy_in_stage_%
+aixapply_rl,A aiXapply only,aix,600,100.0,93.3
+aixapply_rl,B R4G -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,B R4G -> aiXapply,aix,219,36.5,87.2
+aixapply_rl,C R4G -> model(gated) -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,C R4G -> model(gated) -> aiXapply,model,109,18.2,68.8
+aixapply_rl,C R4G -> model(gated) -> aiXapply,aix,110,18.3,81.8
+aixapply_rl,D R4G -> model if prompt<=500 -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,D R4G -> model if prompt<=500 -> aiXapply,model,2,0.3,100.0
+aixapply_rl,D R4G -> model if prompt<=500 -> aiXapply,aix,217,36.2,87.1
+aixapply_rl,D R4G -> model if prompt<=1000 -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,D R4G -> model if prompt<=1000 -> aiXapply,model,35,5.8,80.0
+aixapply_rl,D R4G -> model if prompt<=1000 -> aiXapply,aix,184,30.7,87.5
+aixapply_rl,D R4G -> model if prompt<=1500 -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,D R4G -> model if prompt<=1500 -> aiXapply,model,67,11.2,77.6
+aixapply_rl,D R4G -> model if prompt<=1500 -> aiXapply,aix,152,25.3,85.5
+aixapply_rl,D R4G -> model if prompt<=2000 -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,D R4G -> model if prompt<=2000 -> aiXapply,model,81,13.5,76.5
+aixapply_rl,D R4G -> model if prompt<=2000 -> aiXapply,aix,138,23.0,84.1
+aixapply_rl,D R4G -> model if prompt<=3000 -> aiXapply,rules,381,63.5,97.1
+aixapply_rl,D R4G -> model if prompt<=3000 -> aiXapply,model,101,16.8,70.3
+aixapply_rl,D R4G -> model if prompt<=3000 -> aiXapply,aix,118,19.7,83.1
+aixapply_sft,A aiXapply only,aix,600,100.0,94.0
+aixapply_sft,B R4G -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,B R4G -> aiXapply,aix,219,36.5,89.0
+aixapply_sft,C R4G -> model(gated) -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,C R4G -> model(gated) -> aiXapply,model,109,18.2,68.8
+aixapply_sft,C R4G -> model(gated) -> aiXapply,aix,110,18.3,84.5
+aixapply_sft,D R4G -> model if prompt<=500 -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,D R4G -> model if prompt<=500 -> aiXapply,model,2,0.3,100.0
+aixapply_sft,D R4G -> model if prompt<=500 -> aiXapply,aix,217,36.2,88.9
+aixapply_sft,D R4G -> model if prompt<=1000 -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,D R4G -> model if prompt<=1000 -> aiXapply,model,35,5.8,80.0
+aixapply_sft,D R4G -> model if prompt<=1000 -> aiXapply,aix,184,30.7,89.1
+aixapply_sft,D R4G -> model if prompt<=1500 -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,D R4G -> model if prompt<=1500 -> aiXapply,model,67,11.2,77.6
+aixapply_sft,D R4G -> model if prompt<=1500 -> aiXapply,aix,152,25.3,87.5
+aixapply_sft,D R4G -> model if prompt<=2000 -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,D R4G -> model if prompt<=2000 -> aiXapply,model,81,13.5,76.5
+aixapply_sft,D R4G -> model if prompt<=2000 -> aiXapply,aix,138,23.0,86.2
+aixapply_sft,D R4G -> model if prompt<=3000 -> aiXapply,rules,381,63.5,97.1
+aixapply_sft,D R4G -> model if prompt<=3000 -> aiXapply,model,101,16.8,70.3
+aixapply_sft,D R4G -> model if prompt<=3000 -> aiXapply,aix,118,19.7,84.7

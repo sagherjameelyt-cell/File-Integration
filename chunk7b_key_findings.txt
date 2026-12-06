@@ -1,0 +1,99 @@
+CHUNK 7b — SafeApply model (LoRA Qwen/Qwen3-1.7B, edit plan + ABSTAIN)
+======================================================================
+train examples 6000 | optimizer steps 0 | final loss nan | max new tokens 1200
+model = raw model output | model+gates = G1 snippet lines present, G2 small deletion, G3 syntax (refuse when a gate fires)
+
+1) Test results:
+        set      system   n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%         ci95  median_out_tokens  median_prompt_tokens
+    c4_test       model 300       76.0             22.7        1.3                      77.0 (71.0, 80.7)                 26                   533
+    c4_test model+gates 300       75.7             11.7       12.7                      86.6 (71.0, 80.3)                 26                   533
+ c4_abstain       model 100       69.0             31.0       69.0                       NaN (59.0, 77.0)                  3                   567
+ c4_abstain model+gates 100       73.0             27.0       73.0                       NaN (64.0, 81.0)                  3                   567
+     c4_ood       model 200       75.0             23.5        1.5                      76.1 (68.5, 81.0)                 29                   569
+     c4_ood model+gates 200       74.0              7.5       18.5                      90.8 (67.5, 79.5)                 29                   569
+ fresh_main       model 300       50.7             46.0        3.3                      52.4 (45.3, 56.3)                 69                  1728
+ fresh_main model+gates 300       50.3             17.3       32.3                      74.4 (44.7, 56.0)                 69                  1728
+       hard       model 150       16.0             56.7       27.3                      22.0 (10.0, 22.0)                177                  2809
+       hard model+gates 150       15.3             14.7       70.0                      51.1 (10.0, 21.3)                177                  2809
+       long       model 200       35.5             36.5       28.0                      49.3 (29.0, 42.0)                 62                  2758
+       long model+gates 200       35.5             20.5       44.0                      63.4 (29.0, 42.0)                 62                  2758
+     refuse       model 150       82.7             17.3       82.7                       NaN (76.0, 88.7)                  3                  1793
+     refuse model+gates 150       90.0             10.0       90.0                       NaN (84.7, 94.7)                  3                  1793
+aix_main600       model 600       44.2             47.5        8.3                      48.2 (40.2, 48.5)                 57                  1610
+aix_main600 model+gates 600       43.5             17.5       39.0                      71.3 (39.5, 47.3)                 57                  1610
+ aix_long51       model  51       35.3             43.1       21.6                      45.0 (23.5, 49.0)                 60                  2643
+ aix_long51 model+gates  51       35.3             23.5       41.2                      60.0 (23.5, 49.0)                 60                  2643
+
+2) aiXapply (main600 + long51) by language, model+gates:
+            lang  n  correct_%  applied_wrong_%  refused_%  precision_when_applied_%         ci95
+              go 33       27.3             12.1       60.6                      69.2 (12.1, 42.4)
+      javascript 33       27.3             18.2       54.5                      60.0 (12.1, 42.4)
+restructuredtext 32       28.1             28.1       43.8                      50.0 (12.5, 43.8)
+          python 35       28.6             25.7       45.7                      52.6 (14.3, 42.9)
+             sql 33       36.4             27.3       36.4                      57.1 (21.2, 54.5)
+      typescript 33       36.4              6.1       57.6                      85.7 (18.2, 54.5)
+            rust 35       37.1              8.6       54.3                      81.2 (22.9, 54.3)
+            java 34       38.2             14.7       47.1                      72.2 (20.6, 55.9)
+        makefile 31       38.7             19.4       41.9                      66.7 (22.6, 54.8)
+            html 31       38.7             25.8       35.5                      60.0 (22.6, 54.8)
+            text 33       39.4             39.4       21.2                      50.0 (24.2, 54.5)
+               c 33       39.4             15.2       45.5                      72.2 (24.2, 57.6)
+            yaml 33       39.4             24.2       36.4                      61.9 (24.2, 57.6)
+             c++ 32       40.6             12.5       46.9                      76.5 (25.0, 59.4)
+        markdown 30       53.3             20.0       26.7                      72.7 (36.7, 70.0)
+             xml 31       54.8             19.4       25.8                      73.9 (35.5, 74.2)
+           shell 32       56.2             12.5       31.2                      81.8 (40.6, 75.0)
+      dockerfile 30       63.3             10.0       26.7                      86.4 (46.7, 80.0)
+             ini 32       68.8              9.4       21.9                      88.0 (50.0, 84.4)
+            json 32       75.0              6.2       18.8                      92.3 (59.4, 87.5)
+
+MODEL vs aiXapply-4B on the 600 Chunk-2 files, split by what our rules (R4G) can do:
+aixapply_model                                        subset   n  aixapply_acc_%  safeapply_model_acc_%  safeapply_model_gated_acc_%  safeapply_gated_refused_%  heavy_model_calls_saved_%  heavy_gpu_seconds_saved_%
+   aixapply_rl                                       all 600 600            93.3                   44.2                         43.5                       39.0                        NaN                        NaN
+   aixapply_rl                        only where R4G refuses 219            87.2                   36.1                         34.2                       50.2                        NaN                        NaN
+   aixapply_rl PIPELINE: R4G -> SafeApply(gated) -> aiXapply 600            93.3                   89.2                          NaN                       18.3                       81.7                       73.8
+  aixapply_sft                                       all 600 600            94.0                   44.2                         43.5                       39.0                        NaN                        NaN
+  aixapply_sft                        only where R4G refuses 219            89.0                   36.1                         34.2                       50.2                        NaN                        NaN
+  aixapply_sft PIPELINE: R4G -> SafeApply(gated) -> aiXapply 600            94.0                   89.7                          NaN                       18.3                       81.7                       61.4
+
+3) How often the model did not finish / abstained / wrote a broken plan:
+                 n  no_end_%  abstain_%  bad_plan_%
+set                                                
+aix_long51    51.0      11.8        5.9         3.9
+aix_main600  600.0       4.0        2.0         2.3
+c4_abstain   100.0       0.0       69.0         0.0
+c4_ood       200.0       0.0        0.5         1.0
+c4_test      300.0       0.0        1.0         0.3
+fresh_main   300.0       1.0        1.0         1.3
+hard         150.0      18.0        7.3         2.0
+long         200.0      21.0        5.5         1.5
+refuse       150.0      10.7       72.0         0.0
+
+4) aiXapply main600 by prompt size (tokens):
+                    n  correct_%  no_end_%
+prompt_tokens                             
+(0, 1000]       124.0       66.9       0.0
+(1000, 2000]    249.0       47.4       0.4
+(2000, 3000]    164.0       30.5       4.9
+(3000, 100000]   63.0       22.2      23.8
+
+5) Chunk 7b vs Chunk 7 (same test samples):
+        set      system   n  correct_%_chunk7  correct_%  delta_correct  applied_wrong_%_chunk7  applied_wrong_%
+    c4_test       model 300              72.7       76.0            3.3                    27.3             22.7
+    c4_test model+gates 300              72.3       75.7            3.4                    13.3             11.7
+ c4_abstain       model 100              69.0       69.0            0.0                    31.0             31.0
+ c4_abstain model+gates 100              72.0       73.0            1.0                    28.0             27.0
+     c4_ood       model 200              71.0       75.0            4.0                    28.0             23.5
+     c4_ood model+gates 200              70.0       74.0            4.0                     9.0              7.5
+ fresh_main       model 300              45.0       50.7            5.7                    51.3             46.0
+ fresh_main model+gates 300              44.7       50.3            5.6                    14.7             17.3
+       hard       model 150              13.3       16.0            2.7                    66.7             56.7
+       hard model+gates 150              12.7       15.3            2.6                    15.3             14.7
+       long       model 200              35.0       35.5            0.5                    53.0             36.5
+       long model+gates 200              35.0       35.5            0.5                    22.0             20.5
+     refuse       model 150              80.0       82.7            2.7                    20.0             17.3
+     refuse model+gates 150              89.3       90.0            0.7                    10.7             10.0
+aix_main600       model 600              30.8       44.2           13.4                    37.7             47.5
+aix_main600 model+gates 600              30.2       43.5           13.3                    13.8             17.5
+ aix_long51       model  51              27.5       35.3            7.8                     7.8             43.1
+ aix_long51 model+gates  51              27.5       35.3            7.8                     3.9             23.5

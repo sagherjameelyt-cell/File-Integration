@@ -1,0 +1,19 @@
+{
+ "notebook": "chunk8 v1",
+ "seed": 42,
+ "bootstrap": 10000,
+ "margin_pts": -2.0,
+ "thresholds": [
+  500,
+  1000,
+  1500,
+  2000,
+  3000
+ ],
+ "inputs": [
+  "chunk2 per_sample_scored",
+  "chunk6c per_sample_6b",
+  "chunk7b per_sample_model",
+  "chunk7 per_sample_model"
+ ]
+}

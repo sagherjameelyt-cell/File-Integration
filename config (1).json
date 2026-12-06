@@ -1,0 +1,23 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "n_train": 6000,
+ "accum": 16,
+ "lr": 0.0001,
+ "lora_r": 32,
+ "maxlen_train": 5200,
+ "max_new": 1200,
+ "steps": 0,
+ "eval_n": {
+  "c4_test": 300,
+  "c4_abstain": 100,
+  "c4_ood": 200,
+  "fresh_main": 300,
+  "hard": 150,
+  "long": 200,
+  "refuse": 150,
+  "aix_main600": 600,
+  "aix_long51": 51
+ },
+ "seed": 42,
+ "notebook": "chunk7b v1"
+}

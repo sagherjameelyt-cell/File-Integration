@@ -1,0 +1,17 @@
+aixapply_model,router,n,accuracy_%,acc_ci95,aixapply_alone_%,change_pts,change_ci95,non_inferior_(-2pts),mcnemar_p,heavy_calls_saved_%,calls_saved_ci95,aix_gpu_seconds_saved_%,generated_tokens_saved_%,mean_heavy_seconds_per_file,router_right_aix_wrong,router_wrong_aix_right
+aixapply_rl,A aiXapply only,600,93.3,"(91.3, 95.2)",93.3,0.0,"(0.0, 0.0)",,,0.0,"(0.0, 0.0)",0.0,0.0,82.5,0,0
+aixapply_rl,B R4G -> aiXapply,600,93.5,"(91.5, 95.3)",93.3,0.17,"(-1.33, 1.67)",True,1.0,63.5,"(59.5, 67.3)",58.6,62.2,34.2,11,10
+aixapply_rl,C R4G -> model(gated) -> aiXapply,600,89.2,"(86.5, 91.7)",93.3,-4.17,"(-6.67, -1.67)",False,0.0013,81.7,"(78.5, 84.7)",73.8,75.6,21.7,16,41
+aixapply_rl,D R4G -> model if prompt<=500 -> aiXapply,600,93.5,"(91.5, 95.3)",93.3,0.17,"(-1.33, 1.67)",True,1.0,63.8,"(60.0, 67.8)",58.7,62.4,34.1,11,10
+aixapply_rl,D R4G -> model if prompt<=1000 -> aiXapply,600,93.2,"(91.2, 95.2)",93.3,-0.17,"(-2.0, 1.67)",False,1.0,69.3,"(65.8, 73.2)",63.3,66.7,30.3,15,16
+aixapply_rl,D R4G -> model if prompt<=1500 -> aiXapply,600,92.0,"(89.7, 94.2)",93.3,-1.33,"(-3.33, 0.83)",False,0.2682,74.7,"(71.2, 78.0)",66.9,70.5,27.4,16,24
+aixapply_rl,D R4G -> model if prompt<=2000 -> aiXapply,600,91.3,"(89.0, 93.5)",93.3,-2.0,"(-4.17, 0.17)",False,0.0961,77.0,"(73.7, 80.3)",69.5,72.6,25.2,16,28
+aixapply_rl,D R4G -> model if prompt<=3000 -> aiXapply,600,89.8,"(87.3, 92.2)",93.3,-3.5,"(-5.83, -1.17)",False,0.0055,80.3,"(77.2, 83.5)",72.3,74.9,22.9,16,37
+aixapply_sft,A aiXapply only,600,94.0,"(92.0, 95.8)",94.0,0.0,"(0.0, 0.0)",,,0.0,"(0.0, 0.0)",0.0,0.0,102.6,0,0
+aixapply_sft,B R4G -> aiXapply,600,94.2,"(92.2, 96.0)",94.0,0.17,"(-1.33, 1.67)",True,1.0,63.5,"(59.5, 67.3)",48.8,61.5,52.6,11,10
+aixapply_sft,C R4G -> model(gated) -> aiXapply,600,89.7,"(87.2, 92.0)",94.0,-4.33,"(-6.83, -1.83)",False,0.0009,81.7,"(78.5, 84.8)",61.4,74.7,39.6,16,42
+aixapply_sft,D R4G -> model if prompt<=500 -> aiXapply,600,94.2,"(92.2, 96.0)",94.0,0.17,"(-1.33, 1.67)",True,1.0,63.8,"(60.0, 67.7)",48.9,61.7,52.4,11,10
+aixapply_sft,D R4G -> model if prompt<=1000 -> aiXapply,600,93.7,"(91.7, 95.5)",94.0,-0.33,"(-2.17, 1.5)",False,0.8555,69.3,"(65.7, 73.0)",52.7,66.0,48.6,14,16
+aixapply_sft,D R4G -> model if prompt<=1500 -> aiXapply,600,92.5,"(90.3, 94.5)",94.0,-1.5,"(-3.5, 0.5)",False,0.1996,74.7,"(71.2, 78.2)",55.6,69.7,45.6,15,24
+aixapply_sft,D R4G -> model if prompt<=2000 -> aiXapply,600,91.8,"(89.5, 94.0)",94.0,-2.17,"(-4.33, 0.0)",False,0.066,77.0,"(73.5, 80.3)",57.8,71.8,43.3,15,28
+aixapply_sft,D R4G -> model if prompt<=3000 -> aiXapply,600,90.2,"(87.7, 92.5)",94.0,-3.83,"(-6.33, -1.5)",False,0.0022,80.3,"(77.2, 83.5)",60.2,74.1,40.9,15,38

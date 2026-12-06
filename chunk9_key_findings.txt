@@ -1,0 +1,248 @@
+CHUNK 9 — Experiments and statistics
+================================================================================
+clusters: SafeApply-Bench rows are grouped by repository (63 repos); aiXapply files have no repo field, so each file is its own cluster. CIs = 4000 bootstrap resamples.
+consistency check: R4 + all 3 gates reproduces the stored R4G outcome on 100.00% of aiXapply rows
+
+1) RULE ABLATION (all variants, 4 data sets):
+                   data variant    n  correct_% correct_ci95_clustered  silent_wrong_%  refused_%  precision_when_applied_%  ci_width_iid  ci_width_clustered
+    Bench clean (apply)      R1 2262      100.0         (100.0, 100.0)            0.00        0.0                     100.0           0.0                 0.0
+    Bench clean (apply)      R2 2262       96.1           (95.1, 97.0)            2.03        1.9                      97.9           1.5                 1.9
+    Bench clean (apply)      R3 2262      100.0         (100.0, 100.0)            0.00        0.0                     100.0           0.0                 0.0
+    Bench clean (apply)      R4 2262       96.9           (96.0, 97.6)            1.19        1.9                      98.8           1.5                 1.6
+    Bench clean (apply)     R4G 2262       95.4           (94.4, 96.3)            0.84        3.8                      99.1           1.7                 1.9
+    Bench clean (apply)      SR 2262       97.8           (97.0, 98.5)            0.22        2.0                      99.8           1.2                 1.5
+    Bench clean (apply)     R5G 2262       92.9           (90.1, 94.9)            3.23        3.8                      96.6           2.1                 4.8
+    Bench clean (apply)     SR5 2262       97.8           (97.0, 98.5)            0.22        2.0                      99.8           1.2                 1.5
+Bench realistic (apply)      R1 9174       18.1           (17.2, 19.1)           60.85       21.1                      22.9           1.6                 1.8
+Bench realistic (apply)      R2 9174       70.3           (68.7, 72.0)           27.68        2.0                      71.8           1.9                 3.4
+Bench realistic (apply)      R3 9174       32.2           (30.6, 33.8)           67.38        0.4                      32.4           1.9                 3.2
+Bench realistic (apply)      R4 9174       90.1           (89.0, 91.2)            5.55        4.4                      94.2           1.2                 2.1
+Bench realistic (apply)     R4G 9174       88.5           (87.4, 89.7)            2.27        9.2                      97.5           1.3                 2.3
+Bench realistic (apply)      SR 9174       90.2           (89.0, 91.4)            3.08        6.7                      96.7           1.2                 2.3
+Bench realistic (apply)     R5G 9174       86.8           (84.0, 88.9)            4.92        8.3                      94.6           1.4                 5.0
+Bench realistic (apply)     SR5 9174       90.2           (89.0, 91.4)            3.08        6.7                      96.7           1.2                 2.3
+  aiXapply main (1,637)      R1 1637       50.2           (47.8, 52.7)           15.15       34.6                      76.8           4.9                 4.9
+  aiXapply main (1,637)      R2 1637       56.3           (53.8, 58.6)            9.41       34.3                      85.7           5.0                 4.8
+  aiXapply main (1,637)      R3 1637       51.4           (49.0, 53.8)           15.70       32.9                      76.6           4.7                 4.8
+  aiXapply main (1,637)      R4 1637       56.6           (54.2, 58.9)            3.60       39.8                      94.0           4.8                 4.7
+  aiXapply main (1,637)     R4G 1637       56.4           (54.0, 58.8)            2.26       41.3                      96.1           4.8                 4.7
+  aiXapply main (1,637)      SR 1637       57.2           (54.7, 59.6)            6.11       36.7                      90.4           4.7                 4.7
+  aiXapply main (1,637)     R5G 1637       58.8           (56.4, 61.1)            8.86       32.4                      86.9           4.7                 4.7
+  aiXapply main (1,637)     SR5 1637       59.7           (57.4, 62.1)           10.08       30.2                      85.6           4.7                 4.7
+    aiXapply all 5 sets      R1 5609       43.4           (42.0, 44.7)           23.96       32.7                      64.4           2.6                 2.6
+    aiXapply all 5 sets      R2 5609       48.2           (46.8, 49.5)           19.20       32.6                      71.5           2.6                 2.5
+    aiXapply all 5 sets      R3 5609       44.3           (43.0, 45.6)           24.67       31.0                      64.2           2.7                 2.6
+    aiXapply all 5 sets      R4 5609       48.7           (47.4, 50.0)           13.37       38.0                      78.4           2.6                 2.6
+    aiXapply all 5 sets     R4G 5609       48.5           (47.2, 49.8)            3.01       48.5                      94.2           2.6                 2.6
+    aiXapply all 5 sets      SR 5609       49.2           (47.9, 50.5)            6.74       44.1                      88.0           2.6                 2.6
+    aiXapply all 5 sets     R5G 5609       50.7           (49.4, 52.0)           10.96       38.3                      82.2           2.6                 2.6
+    aiXapply all 5 sets     SR5 5609       51.5           (50.2, 52.8)           10.93       37.6                      82.5           2.6                 2.6
+
+2) R4G minus every other variant (paired, clustered, 99% CI):
+                   data R4G_minus  correct_diff_pts correct_diff_ci99  silent_wrong_diff_pts silent_wrong_diff_ci99     correct_verdict silent_wrong_verdict
+    Bench clean (apply)        R1             -4.64    (-5.91, -3.44)                   0.84           (0.33, 1.52)           R4G worse            R4G worse
+    Bench clean (apply)        R2             -0.71     (-1.63, 0.15)                  -1.19         (-2.22, -0.39) no clear difference           R4G better
+    Bench clean (apply)        R3             -4.64     (-5.9, -3.41)                   0.84            (0.33, 1.5)           R4G worse            R4G worse
+    Bench clean (apply)        R4             -1.50    (-2.32, -0.78)                  -0.35         (-0.74, -0.08)           R4G worse           R4G better
+    Bench clean (apply)        SR             -2.43    (-3.49, -1.52)                   0.62           (0.18, 1.17)           R4G worse            R4G worse
+    Bench clean (apply)       R5G              2.43       (0.56, 6.6)                  -2.39         (-6.57, -0.52)          R4G better           R4G better
+    Bench clean (apply)       SR5             -2.43     (-3.48, -1.5)                   0.62           (0.21, 1.19)           R4G worse            R4G worse
+Bench realistic (apply)        R1             70.42    (68.35, 72.43)                 -58.58       (-61.27, -56.23)          R4G better           R4G better
+Bench realistic (apply)        R2             18.18    (15.67, 20.59)                 -25.41       (-27.48, -23.45)          R4G better           R4G better
+Bench realistic (apply)        R3             56.29    (53.68, 59.02)                 -65.11       (-67.25, -63.05)          R4G better           R4G better
+Bench realistic (apply)        R4             -1.58    (-2.35, -0.88)                  -3.28         (-4.15, -2.42)           R4G worse           R4G better
+Bench realistic (apply)        SR             -1.69    (-2.64, -0.84)                  -0.82         (-1.35, -0.39)           R4G worse           R4G better
+Bench realistic (apply)       R5G              1.69      (0.03, 5.09)                  -2.65         (-6.02, -1.06)          R4G better           R4G better
+Bench realistic (apply)       SR5             -1.69    (-2.58, -0.85)                  -0.82         (-1.33, -0.38)           R4G worse           R4G better
+  aiXapply main (1,637)        R1              6.23      (4.09, 8.31)                 -12.89       (-15.15, -10.69)          R4G better           R4G better
+  aiXapply main (1,637)        R2              0.18     (-0.86, 1.34)                  -7.15         (-8.86, -5.62) no clear difference           R4G better
+  aiXapply main (1,637)        R3              5.01       (3.12, 6.9)                 -13.44        (-15.58, -11.3)          R4G better           R4G better
+  aiXapply main (1,637)        R4             -0.18      (-0.49, 0.0)                  -1.34         (-2.14, -0.67) no clear difference           R4G better
+  aiXapply main (1,637)        SR             -0.79     (-1.95, 0.37)                  -3.85         (-5.13, -2.63) no clear difference           R4G better
+  aiXapply main (1,637)       R5G             -2.32     (-3.67, -1.1)                  -6.60         (-8.31, -5.07)           R4G worse           R4G better
+  aiXapply main (1,637)       SR5             -3.30    (-4.83, -1.77)                  -7.82         (-9.65, -6.11)           R4G worse           R4G better
+    aiXapply all 5 sets        R1              5.12       (4.12, 6.1)                 -20.95       (-22.43, -19.49)          R4G better           R4G better
+    aiXapply all 5 sets        R2              0.30     (-0.27, 0.87)                 -16.19       (-17.51, -14.96) no clear difference           R4G better
+    aiXapply all 5 sets        R3              4.19      (3.24, 5.19)                 -21.66       (-23.05, -20.24)          R4G better           R4G better
+    aiXapply all 5 sets        R4             -0.16    (-0.32, -0.04)                 -10.36        (-11.36, -9.31)           R4G worse           R4G better
+    aiXapply all 5 sets        SR             -0.71    (-1.28, -0.16)                  -3.73         (-4.46, -3.08)           R4G worse           R4G better
+    aiXapply all 5 sets       R5G             -2.25    (-2.96, -1.62)                  -7.95         (-8.91, -7.06)           R4G worse           R4G better
+    aiXapply all 5 sets       SR5             -3.00    (-3.76, -2.19)                  -7.92         (-8.91, -6.99)           R4G worse           R4G better
+
+3) GATE ablation, all combinations:
+                   data gates_on  correct_%  silent_wrong_%  refused_%  precision_when_applied_%
+    Bench clean (apply)     none       96.9            1.19        1.9                      98.8
+    Bench clean (apply)       V1       95.7            1.02        3.3                      98.9
+    Bench clean (apply)       V2       96.6            0.88        2.6                      99.1
+    Bench clean (apply)       V3       96.9            1.19        1.9                      98.8
+    Bench clean (apply)    V1+V2       95.4            0.84        3.8                      99.1
+    Bench clean (apply)    V1+V3       95.7            1.02        3.3                      98.9
+    Bench clean (apply)    V2+V3       96.6            0.88        2.6                      99.1
+    Bench clean (apply) V1+V2+V3       95.4            0.84        3.8                      99.1
+Bench realistic (apply)     none       90.1            5.55        4.4                      94.2
+Bench realistic (apply)       V1       89.0            2.66        8.4                      97.1
+Bench realistic (apply)       V2       89.6            3.32        7.0                      96.4
+Bench realistic (apply)       V3       90.1            5.55        4.4                      94.2
+Bench realistic (apply)    V1+V2       88.5            2.27        9.2                      97.5
+Bench realistic (apply)    V1+V3       89.0            2.66        8.4                      97.1
+Bench realistic (apply)    V2+V3       89.6            3.32        7.0                      96.4
+Bench realistic (apply) V1+V2+V3       88.5            2.27        9.2                      97.5
+  aiXapply main (1,637)     none       56.6            3.60       39.8                      94.0
+  aiXapply main (1,637)       V1       56.5            2.75       40.7                      95.4
+  aiXapply main (1,637)       V2       56.6            3.05       40.4                      94.9
+  aiXapply main (1,637)       V3       56.6            3.60       39.8                      94.0
+  aiXapply main (1,637)    V1+V2       56.4            2.26       41.3                      96.1
+  aiXapply main (1,637)    V1+V3       56.5            2.75       40.7                      95.4
+  aiXapply main (1,637)    V2+V3       56.6            3.05       40.4                      94.9
+  aiXapply main (1,637) V1+V2+V3       56.4            2.26       41.3                      96.1
+    aiXapply all 5 sets     none       48.7           13.37       38.0                      78.4
+    aiXapply all 5 sets       V1       48.6            4.97       46.5                      90.7
+    aiXapply all 5 sets       V2       48.6            5.95       45.5                      89.1
+    aiXapply all 5 sets       V3       48.7           13.37       38.0                      78.4
+    aiXapply all 5 sets    V1+V2       48.5            3.01       48.5                      94.2
+    aiXapply all 5 sets    V1+V3       48.6            4.97       46.5                      90.7
+    aiXapply all 5 sets    V2+V3       48.6            5.95       45.5                      89.1
+    aiXapply all 5 sets V1+V2+V3       48.5            3.01       48.5                      94.2
+
+   leave-one-out value of each gate:
+                   data                gate  silent_wrong_%_without_it  silent_wrong_%_with_it  wrong_removed_pts  correct_%_lost_pts
+    Bench clean (apply)     V1_big_deletion                       0.88                    0.84               0.04                 1.2
+    Bench clean (apply)    V2_syntax_broken                       1.02                    0.84               0.18                 0.3
+    Bench clean (apply) V3_placeholder_left                       0.84                    0.84               0.00                 0.0
+Bench realistic (apply)     V1_big_deletion                       3.32                    2.27               1.05                 1.1
+Bench realistic (apply)    V2_syntax_broken                       2.66                    2.27               0.39                 0.5
+Bench realistic (apply) V3_placeholder_left                       2.27                    2.27               0.00                 0.0
+  aiXapply main (1,637)     V1_big_deletion                       3.05                    2.26               0.79                 0.2
+  aiXapply main (1,637)    V2_syntax_broken                       2.75                    2.26               0.49                 0.1
+  aiXapply main (1,637) V3_placeholder_left                       2.26                    2.26               0.00                 0.0
+    aiXapply all 5 sets     V1_big_deletion                       5.95                    3.01               2.94                 0.1
+    aiXapply all 5 sets    V2_syntax_broken                       4.97                    3.01               1.96                 0.1
+    aiXapply all 5 sets V3_placeholder_left                       3.01                    3.01               0.00                 0.0
+
+4) Noise robustness (R4G):
+     perturbation    n  correct_% correct_ci95_clustered  silent_wrong_%  refused_%  drop_vs_P0_pts
+         P0_clean 2262       95.4           (94.4, 96.3)            0.84        3.8             0.0
+       P1_wording 2242       95.5           (94.5, 96.4)            0.80        3.7             0.1
+P2_no_boundary_ph 2262       87.6           (85.7, 89.5)            1.50       10.9            -7.8
+  P3_indent_drift 1541       91.0           (89.2, 92.8)            4.41        4.5            -4.4
+ P4_short_context  867       70.1           (64.8, 75.0)            0.69       29.2           -25.3
+         P5_combo 2262       87.8           (86.2, 89.5)            3.63        8.5            -7.6
+
+5) File size:
+               data  file_size   n  correct_%  handled_%  silent_wrong_%
+Bench clean (apply) <2k tokens 623       95.3       97.1            1.77
+Bench clean (apply)      2k-6k 520       96.3       97.3            0.96
+Bench clean (apply)     6k-15k 560       93.6       93.8            0.18
+Bench clean (apply)       >15k 559       96.2       96.6            0.36
+
+6) Language (n >= 20), Benjamini-Hochberg corrected:
+                 data             lang   n  correct_%      wilson95  handled_%  silent_wrong_%  p_vs_pooled   BH_q  differs_from_pooled
+  Bench clean (apply)              css  38       89.5  (75.9, 95.8)       89.5            0.00       0.0847 0.5074                False
+  Bench clean (apply)             yaml  84       90.5  (82.3, 95.1)       95.2            4.76       0.0334 0.5074                False
+  Bench clean (apply)              sql  62       91.9  (82.5, 96.5)       93.5            1.61       0.2002 0.5074                False
+  Bench clean (apply)       typescript 112       92.0  (85.4, 95.7)       92.0            0.00       0.0878 0.5074                False
+  Bench clean (apply)             java 133       94.0  (88.6, 96.9)       94.0            0.00       0.4516 0.7271                False
+  Bench clean (apply)               c#  86       94.2  (87.1, 97.5)       94.2            0.00       0.6054 0.7946                False
+  Bench clean (apply)               go 137       94.2  (88.9, 97.0)       95.6            1.46       0.5053 0.7271                False
+  Bench clean (apply)       javascript 110       94.5  (88.6, 97.5)       95.5            0.91       0.6854 0.8149                False
+  Bench clean (apply)              c++ 173       94.8  (90.4, 97.2)       94.8            0.00       0.7261 0.8149                False
+  Bench clean (apply)             rust 135       94.8  (89.7, 97.5)       96.3            1.48       0.7642 0.8149                False
+  Bench clean (apply)             text  79       94.9  (87.7, 98.0)       98.7            3.80       0.8587 0.8587                False
+  Bench clean (apply)    systemverilog  99       96.0  (90.1, 98.4)       96.0            0.00       0.7761 0.8149                False
+  Bench clean (apply)           python 167       96.4  (92.4, 98.3)       98.8            2.40       0.5193 0.7271                False
+  Bench clean (apply)                c 263       97.0  (94.1, 98.5)       97.0            0.00       0.2174 0.5074                False
+  Bench clean (apply)              php 105       97.1  (91.9, 99.0)       97.1            0.00       0.3847 0.6991                False
+  Bench clean (apply)             json  78       97.4  (91.1, 99.3)       97.4            0.00       0.3831 0.6991                False
+  Bench clean (apply)              xml  48       97.9  (89.1, 99.6)       97.9            0.00       0.3995 0.6991                False
+  Bench clean (apply) restructuredtext 100       98.0  (93.0, 99.4)       98.0            0.00       0.2092 0.5074                False
+  Bench clean (apply)         markdown 127       98.4  (94.4, 99.6)       98.4            0.00       0.1004 0.5074                False
+  Bench clean (apply)            shell  69       98.6  (92.2, 99.7)       98.6            0.00       0.2075 0.5074                False
+  Bench clean (apply)         makefile  32      100.0 (89.3, 100.0)      100.0            0.00       0.2120 0.5074                False
+aiXapply main (1,637)           python 195        1.0    (0.3, 3.7)        2.1            1.03       0.0000 0.0000                 True
+aiXapply main (1,637)             json  54       35.2  (23.8, 48.5)       38.9            3.70       0.0016 0.0106                 True
+aiXapply main (1,637)             html  50       52.0  (38.5, 65.2)       56.0            4.00       0.5262 0.5846                False
+aiXapply main (1,637) restructuredtext  50       56.0  (42.3, 68.8)       62.0            6.00       0.9494 0.9494                False
+aiXapply main (1,637)             rust  50       56.0  (42.3, 68.8)       58.0            2.00       0.9494 0.9494                False
+aiXapply main (1,637)              c++ 128       60.9  (52.3, 69.0)       67.2            6.25       0.3053 0.3816                False
+aiXapply main (1,637)              sql  50       62.0  (48.2, 74.1)       62.0            0.00       0.4282 0.5038                False
+aiXapply main (1,637)       javascript 200       63.0  (56.1, 69.4)       64.5            1.50       0.0615 0.1538                False
+aiXapply main (1,637)                c 130       63.8  (55.3, 71.6)       67.7            3.85       0.0888 0.1807                False
+aiXapply main (1,637)              ini  50       64.0  (50.1, 75.9)       66.0            2.00       0.2813 0.3750                False
+aiXapply main (1,637)       typescript  50       64.0  (50.1, 75.9)       66.0            2.00       0.2813 0.3750                False
+aiXapply main (1,637)              xml  50       64.0  (50.1, 75.9)       64.0            0.00       0.2813 0.3750                False
+aiXapply main (1,637)             java 200       65.5  (58.7, 71.7)       67.5            2.00       0.0098 0.0327                 True
+aiXapply main (1,637)         makefile  50       66.0  (52.2, 77.6)       66.0            0.00       0.1730 0.2883                False
+aiXapply main (1,637)       dockerfile  50       68.0  (54.2, 79.2)       68.0            0.00       0.0994 0.1807                False
+aiXapply main (1,637)         markdown  50       68.0  (54.2, 79.2)       68.0            0.00       0.0994 0.1807                False
+aiXapply main (1,637)               go  80       72.5  (61.9, 81.1)       75.0            2.50       0.0038 0.0151                 True
+aiXapply main (1,637)             yaml  50       74.0  (60.4, 84.1)       76.0            2.00       0.0123 0.0351                 True
+aiXapply main (1,637)            shell  50       78.0  (64.8, 87.2)       80.0            2.00       0.0021 0.0106                 True
+aiXapply main (1,637)             text  50       82.0  (69.2, 90.2)       84.0            2.00       0.0003 0.0027                 True
+
+7) Why R4G refuses on aiXapply main:
+                  reason  files  share_%
+                answered    961     58.7
+  rule engine: not_found    560     34.2
+  rule engine: ambiguous     83      5.1
+         safety gate: V1     15      0.9
+         safety gate: V2      9      0.5
+rule engine: bad_snippet      8      0.5
+      safety gate: V1+V2      1      0.1
+
+8) Error taxonomy of the SR rules (files) per aiXapply subset:
+             subset                      error_type  files                                                                  meaning
+         chunk_file              T1_whitespace_only      8                                      only whitespace/indentation differs
+         chunk_file  T3_gt_does_not_contain_snippet     18 reference answer does not contain the snippet lines (noisy ground truth)
+         chunk_file T4_rules_dropped_original_lines     45                                             rules dropped original lines
+         chunk_file  T5_rules_kept_lines_gt_removed     68                                   rules kept lines the reference removed
+       long_context  T5_rules_kept_lines_gt_removed      1                                   rules kept lines the reference removed
+               main              T1_whitespace_only      2                                      only whitespace/indentation differs
+               main  T3_gt_does_not_contain_snippet      5 reference answer does not contain the snippet lines (noisy ground truth)
+               main T4_rules_dropped_original_lines     36                                             rules dropped original lines
+               main  T5_rules_kept_lines_gt_removed     57                                   rules kept lines the reference removed
+random_placeholders              T1_whitespace_only      1                                      only whitespace/indentation differs
+random_placeholders  T3_gt_does_not_contain_snippet     34 reference answer does not contain the snippet lines (noisy ground truth)
+random_placeholders T4_rules_dropped_original_lines     23                                             rules dropped original lines
+random_placeholders  T5_rules_kept_lines_gt_removed     29                                   rules kept lines the reference removed
+untrained_languages              T1_whitespace_only      1                                      only whitespace/indentation differs
+untrained_languages  T3_gt_does_not_contain_snippet      8 reference answer does not contain the snippet lines (noisy ground truth)
+untrained_languages T4_rules_dropped_original_lines     14                                             rules dropped original lines
+untrained_languages  T5_rules_kept_lines_gt_removed     28                                   rules kept lines the reference removed
+
+9) aiXapply-4B's own error types (main600):
+           model               error_type  files  share_of_errors_%
+     aixapply_rl           OUTPUT_INVALID      1                2.5
+     aixapply_rl OUT_OF_PATCH_SIDE_EFFECT     20               50.0
+     aixapply_rl         PATCH_INCOMPLETE      4               10.0
+     aixapply_rl          PATCH_INCORRECT      7               17.5
+     aixapply_rl        PATCH_NOT_APPLIED      6               15.0
+     aixapply_rl           WRONG_POSITION      2                5.0
+    aixapply_sft           OUTPUT_INVALID      3                8.3
+    aixapply_sft OUT_OF_PATCH_SIDE_EFFECT     22               61.1
+    aixapply_sft         PATCH_INCOMPLETE      4               11.1
+    aixapply_sft          PATCH_INCORRECT      4               11.1
+    aixapply_sft        PATCH_NOT_APPLIED      1                2.8
+    aixapply_sft           WRONG_POSITION      2                5.6
+qwen3_4b_nothink           OUTPUT_INVALID     51               17.3
+qwen3_4b_nothink OUT_OF_PATCH_SIDE_EFFECT    137               46.6
+qwen3_4b_nothink         PATCH_INCOMPLETE     42               14.3
+qwen3_4b_nothink          PATCH_INCORRECT     28                9.5
+qwen3_4b_nothink        PATCH_NOT_APPLIED     17                5.8
+qwen3_4b_nothink           WRONG_POSITION     19                6.5
+
+10) Headline numbers:
+{
+ "R4G_bench_clean_correct": 95.4,
+ "R4G_bench_clean_silent_wrong": 0.84,
+ "R4G_bench_realistic_correct": 88.5,
+ "R4G_bench_realistic_silent_wrong": 2.27,
+ "R4G_aix_main_correct": 56.4,
+ "R4G_aix_main_silent_wrong": 2.26,
+ "R4G_aix_main_handled": 58.7,
+ "R3_aix_main_silent_wrong": 15.7,
+ "R1_aix_main_silent_wrong": 15.15,
+ "R4_nogates_aix_main_silent_wrong": 3.6,
+ "gate_check_R4_gates_equals_R4G": 1.0,
+ "bench_repos": 63,
+ "clustered_vs_iid_ci_width_ratio_bench_realistic": 1.91
+}

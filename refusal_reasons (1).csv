@@ -1,0 +1,8 @@
+reason,files,share_%
+answered,961,58.7
+rule engine: not_found,560,34.2
+rule engine: ambiguous,83,5.1
+safety gate: V1,15,0.9
+safety gate: V2,9,0.5
+rule engine: bad_snippet,8,0.5
+safety gate: V1+V2,1,0.1

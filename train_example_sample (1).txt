@@ -1,0 +1,190 @@
+number minus 1 to insert before the first listed line)
+List only the changes, in increasing line order. If the snippet cannot be applied safely (location not clear or not in this file), output exactly: ABSTAIN
+
+Language: dockerfile
+<file_window>
+5545	FROM ubuntu:18.04
+5546	
+5547	ARG uid=1000
+5548	
+5549	RUN apt-get update && \
+5550	    apt-get install -y \
+5551	      pkg-config \
+5552	      libssl-dev \
+5553	      curl \
+5554	      libsqlite3-dev \
+5555	      cmake \
+5556	      python3-pip \
+5557	      debhelper \
+5558	      libncursesw5-dev \
+5559	      libzmq3-dev \
+5560	      libsodium-dev
+5561	
+5562	RUN pip3 install -U \
+5563		pip \
+5564		twine \
+5565		plumbum \
+5566		deb-pkg-tools
+5567	
+5568	RUN apt-get update && apt-get install -y --no-install-recommends \
+5569	        ruby \
+5570	        ruby-dev \
+5571	        rubygems \
+5572	    && gem install --no-ri --no-rdoc rake fpm \
+5573	    && rm -rf /var/lib/apt/lists/*
+5574	
+5575	# install java and maven
+5576	RUN apt-get update && apt-get install openjdk-8-jdk -y
+5577	ENV JAVA_HOME /usr/lib/jvm/java-8-openjdk-amd64
+5578	RUN apt-get update && apt-get install -y maven
+5579	
+5580	# install nodejs and npm
+5581	RUN curl -sL https://deb.nodesource.com/setup_10.x | bash -
+5582	RUN apt-get install -y nodejs
+5583	
+5584	RUN apt-get install -y wget
+5585	
+5586	RUN useradd -ms /bin/bash -u $uid indy
+5587	USER indy
+5588	
+5589	RUN curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain 1.39.0
+5590	ENV PATH /home/indy/.cargo/bin:$PATH
+5591	
+5592	WORKDIR /home/indy
+5593	
+</file_window>
+<update_snippet>
+# ... other code ...
+      cmake \
+      python3-pip \
+      debhelper \
+      devscripts \
+      libncursesw5-dev \
+      libzmq3-dev \
+      libsodium-dev
+# ... (unchanged) ...
+</update_snippet><|im_end|>
+<|im_start|>assistant
+
+--- TARGET ---
+@@ INSERT_AFTER 5557
+      devscripts \
+
+==========
+
+creasing line order. If the snippet cannot be applied safely (location not clear or not in this file), output exactly: ABSTAIN
+
+Language: java
+<file_window>
+[... lines 647-654 not shown ...]
+655	    public static byte[] toByteArray(InputStream is) throws IOException {
+656	        return IOUtils.toByteArray(is, Integer.MAX_VALUE);
+657	    }
+658	}
+659	
+660	
+661	package ru.nsu.ccfit.bogush.factory;
+662	
+663	package org.jboss.as.test.clustering.twoclusters.bean.common;
+664	
+665	import org.jboss.as.test.clustering.twoclusters.bean.SerialBean;
+666	
+667	import javax.annotation.PostConstruct;
+668	import javax.ejb.Remove;
+669	import java.util.logging.Level;
+670	import java.util.logging.Logger;
+671	
+672	public class CommonStatefulSBImpl implements CommonStatefulSB {
+673	
+674	    private SerialBean bean;
+675	    private static final Logger log = Logger.getLogger(CommonStatefulSBImpl.class.getName());
+676	
+677	    @PostConstruct
+678	    private void init() {
+679	        bean = new SerialBean();
+680	        log.log(Level.INFO, "New SFSB created: {0}.", this);
+681	    }
+682	
+683	    @Override
+684	    public int getSerial() {
+685	        log.log(Level.INFO, "getSerial() called on non-forwarding node " + getCurrentNode());
+686	        return bean.getSerial();
+[... lines 687-1199 not shown ...]
+</file_window>
+<update_snippet>
+// ... existing code ...
+
+import javax.annotation.PostConstruct;
+import javax.ejb.Remove;
+import javax.ejb.TransactionAttribute;
+import javax.ejb.TransactionAttributeType;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+@TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
+public class CommonStatefulSBImpl implements CommonStatefulSB {
+
+    private SerialBean bean;
+// ... existing code ...
+</update_snippet><|im_end|>
+<|im_start|>assistant
+
+--- TARGET ---
+@@ INSERT_AFTER 668
+import javax.ejb.TransactionAttribute;
+import javax.ejb.TransactionAttributeType;
+@@ INSERT_AFTER 671
+@TransactionAttribute(TransactionAttributeType.NOT_SUPPORTED)
+
+==========
+
+ LLM. Lines like '... existing code ...' mean 'unchanged'.
+Output an EDIT PLAN against the original line numbers:
+@@ REPLACE a-b   (then the new lines)
+@@ DELETE a-b
+@@ INSERT_AFTER a   (then the new lines; use the first listed line number minus 1 to insert before the first listed line)
+List only the changes, in increasing line order. If the snippet cannot be applied safely (location not clear or not in this file), output exactly: ABSTAIN
+
+Language: html
+<file_window>
+[... lines 5639-5707 not shown ...]
+5708	                </tr>
+5709	            </thead>
+5710	            <tbody>
+5711	                {% for series in sermon_series %}
+5712	                    <tr class="sermon_series_row" onclick="window.document.location='{% url 'sermons:series' series.id %}';">
+5713	                        {% if series.image %}
+5714	                        <td><img src="{{ MEDIA_URL }}{% thumbnail series.image 0 100 %}"></td>
+5715	                        {% else %}
+5716	                        <td></td>
+5717	                        {% endif %}
+5718	                        <td>{{ series.title }}</td>
+5719	                        <td>{{ series.bible_passage }}</td>
+5720	                        <td>{{ series.description|truncatechars:30 }}...</td>
+5721	                        <td>{{ series.start_date.year }}</td>
+5722	                    </tr>
+5723	                {% endfor %}
+5724	            </tbody>
+5725	        </table>
+5726	    {% endif %}
+5727	    </div>
+5728	</div>
+5729	</div>
+5730	{% endblock %}
+5731	{{#markdown}}
+5732	```html
+[... lines 5733-5944 not shown ...]
+</file_window>
+<update_snippet>
+<!-- ... existing code ... -->
+                        <td>{{ series.description|truncatewords:30 }}...</td>
+<!-- ... existing code ... -->
+</update_snippet><|im_end|>
+<|im_start|>assistant
+
+--- TARGET ---
+@@ REPLACE 5720-5720
+                        <td>{{ series.description|truncatewords:30 }}...</td>
+
+==========
+
